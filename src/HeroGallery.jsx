@@ -4,18 +4,26 @@ import { Pause, Play } from 'lucide-react'
 const photos = [
   { src: '/media/anto-portada-sentada.png', alt: 'Anto Leoni sentada junto a sus mancuernas, en un estudio de tonos lavanda' },
   { src: '/media/anto-portada-movimiento.png', alt: 'Anto Leoni con una mancuerna, en un estudio de tonos lavanda' },
-  { src: '/media/anto-portada-original.jpg', alt: 'Anto Leoni entrenando con una banda de resistencia, en su fotografía original', portrait: true },
+  { src: '/media/anto-portada-original.jpg', alt: 'Anto Leoni con una banda de resistencia, conservando su fotografía original', original: true },
 ]
 
 export default function HeroGallery() {
   const ref = useRef(null)
   const images = useRef([])
   const animations = useRef([])
+  const loadedParts = useRef({})
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(true)
   const [visible, setVisible] = useState(false)
   const [loaded, setLoaded] = useState(() => photos.map(() => false))
+  const markLoaded = (index, part = 'photo') => {
+    const parts = loadedParts.current[index] ||= {}
+    parts[part] = true
+    if (parts.photo && (!photos[index].original || parts.mask)) {
+      setLoaded(current => current.map((value, i) => i === index || value))
+    }
+  }
 
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)')
@@ -58,11 +66,38 @@ export default function HeroGallery() {
   }, [paused, reduced, visible, ready, active])
 
   return <div ref={ref} className="f-hero-gallery" role="region" aria-label="Retratos de Anto Leoni" aria-roledescription="carrusel">
-    {photos.map((photo, i) => <img
-      key={photo.src} ref={element => { images.current[i] = element }} className={`f-hero-visual f-hero-slide ${photo.portrait ? 'f-hero-slide-original' : ''} ${active === i ? 'is-active' : ''}`}
+    {photos.map((photo, i) => photo.original ? <svg
+      key={photo.src} ref={element => { images.current[i] = element }}
+      className={`f-hero-visual f-hero-slide ${active === i ? 'is-active' : ''}`}
+      viewBox="0 0 1672 941" preserveAspectRatio="xMaxYMid slice"
+      role="img" aria-label={photo.alt} aria-hidden={active !== i}
+    >
+      <defs>
+        <radialGradient id="hero-original-backdrop" cx="78%" cy="35%" r="85%">
+          <stop offset="0" stopColor="#604966" />
+          <stop offset=".48" stopColor="#342837" />
+          <stop offset="1" stopColor="#19151e" />
+        </radialGradient>
+        <mask id="hero-original-mask" maskUnits="userSpaceOnUse" x="1040" y="20" width="610" height="916" style={{maskType:'alpha'}}>
+          <image href="/media/anto-banda-alpha.png" x="1040" y="20" width="610" height="916" preserveAspectRatio="none" onLoad={() => markLoaded(i, 'mask')} />
+        </mask>
+        <filter id="hero-original-light" colorInterpolationFilters="sRGB">
+          <feGaussianBlur stdDeviation=".35" />
+          <feComponentTransfer>
+            <feFuncR type="gamma" amplitude="1.45" exponent=".55" offset="0" />
+            <feFuncG type="gamma" amplitude="1.45" exponent=".55" offset="0" />
+            <feFuncB type="gamma" amplitude="1.45" exponent=".55" offset="0" />
+          </feComponentTransfer>
+          <feColorMatrix type="saturate" values=".85" />
+        </filter>
+      </defs>
+      <rect width="1672" height="941" fill="url(#hero-original-backdrop)" />
+      <image href={photo.src} x="1040" y="20" width="610" height="916" preserveAspectRatio="none" mask="url(#hero-original-mask)" filter="url(#hero-original-light)" onLoad={() => markLoaded(i)} />
+    </svg> : <img
+      key={photo.src} ref={element => { images.current[i] = element }} className={`f-hero-visual f-hero-slide ${active === i ? 'is-active' : ''}`}
       src={photo.src} alt={photo.alt} aria-hidden={active !== i}
       fetchPriority={i === 0 ? 'high' : 'low'} decoding="async"
-      onLoad={() => setLoaded(current => current.map((value, index) => index === i || value))}
+      onLoad={() => markLoaded(i)}
     />)}
     <div className="f-hero-gallery-controls">
       <div className="f-hero-gallery-dots">

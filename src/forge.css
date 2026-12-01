@@ -75,8 +75,6 @@
 .f-hero-gallery{position:absolute;inset:0;pointer-events:none}
 .f-hero-gallery .f-hero-slide{animation:none;opacity:0;transform-origin:75% 40%;transition:opacity 1400ms var(--ease)}
 .f-hero-gallery .f-hero-slide.is-active{opacity:1}
-.f-hero-editorial .f-hero-visual.f-hero-slide-original{object-fit:contain;object-position:85% center;background:#05090c}
-@media(max-width:600px){.f-hero-editorial .f-hero-visual.f-hero-slide-original{object-fit:cover;object-position:65% center}}
 .f-hero-gallery-controls{position:absolute;right:32px;bottom:28px;z-index:3;display:flex;align-items:center;gap:8px;pointer-events:auto}
 .f-hero-gallery-dots{display:flex;padding:0 6px;border:1px solid #ffffff35;border-radius:30px;background:#1a1424c9;backdrop-filter:blur(12px)}
 .f-hero-gallery-controls button{display:grid;place-items:center;width:44px;height:44px;color:#fff;cursor:pointer}
