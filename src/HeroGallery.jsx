@@ -11,19 +11,12 @@ export default function HeroGallery() {
   const ref = useRef(null)
   const images = useRef([])
   const animations = useRef([])
-  const loadedParts = useRef({})
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(true)
   const [visible, setVisible] = useState(false)
   const [loaded, setLoaded] = useState(() => photos.map(() => false))
-  const markLoaded = (index, part = 'photo') => {
-    const parts = loadedParts.current[index] ||= {}
-    parts[part] = true
-    if (parts.photo && (!photos[index].original || parts.mask)) {
-      setLoaded(current => current.map((value, i) => i === index || value))
-    }
-  }
+  const markLoaded = index => setLoaded(current => current.map((value, i) => i === index || value))
 
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)')
@@ -74,25 +67,37 @@ export default function HeroGallery() {
     >
       <defs>
         <radialGradient id="hero-original-backdrop" cx="78%" cy="35%" r="85%">
-          <stop offset="0" stopColor="#604966" />
-          <stop offset=".48" stopColor="#342837" />
+          <stop offset="0" stopColor="#34283e" />
+          <stop offset=".48" stopColor="#251d2c" />
           <stop offset="1" stopColor="#19151e" />
         </radialGradient>
-        <mask id="hero-original-mask" maskUnits="userSpaceOnUse" x="1040" y="20" width="610" height="916" style={{maskType:'alpha'}}>
-          <image href="/media/anto-banda-alpha.png" x="1040" y="20" width="610" height="916" preserveAspectRatio="none" onLoad={() => markLoaded(i, 'mask')} />
+        {/* Only the empty sides of the full photograph fade into the backdrop.
+            No segmentation mask touches her face, hair, body or resistance band. */}
+        <linearGradient id="hero-photo-edge" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#000" />
+          <stop offset=".22" stopColor="#fff" />
+          <stop offset=".8" stopColor="#fff" />
+          <stop offset="1" stopColor="#000" />
+        </linearGradient>
+        <mask id="hero-original-mask" maskUnits="userSpaceOnUse" x="1040" y="0" width="628" height="941" style={{maskType:'luminance'}}>
+          <rect x="1040" width="628" height="941" fill="url(#hero-photo-edge)" />
         </mask>
         <filter id="hero-original-light" colorInterpolationFilters="sRGB">
-          <feGaussianBlur stdDeviation=".35" />
           <feComponentTransfer>
-            <feFuncR type="gamma" amplitude="1.45" exponent=".55" offset="0" />
-            <feFuncG type="gamma" amplitude="1.45" exponent=".55" offset="0" />
-            <feFuncB type="gamma" amplitude="1.45" exponent=".55" offset="0" />
+            <feFuncR type="gamma" amplitude="1.15" exponent=".82" offset="0" />
+            <feFuncG type="gamma" amplitude="1.15" exponent=".82" offset="0" />
+            <feFuncB type="gamma" amplitude="1.15" exponent=".82" offset="0" />
           </feComponentTransfer>
-          <feColorMatrix type="saturate" values=".85" />
+          <feColorMatrix type="saturate" values=".95" result="natural-photo" />
+          {/* Tint only cool background pixels; warm skin does not enter this mask. */}
+          <feColorMatrix in="SourceGraphic" type="matrix" result="cool-background" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 0 2 0 0" />
+          <feFlood floodColor="#9b76bd" floodOpacity=".7" result="lavender-tone" />
+          <feComposite in="lavender-tone" in2="cool-background" operator="in" result="background-tone" />
+          <feBlend in="natural-photo" in2="background-tone" mode="screen" />
         </filter>
       </defs>
       <rect width="1672" height="941" fill="url(#hero-original-backdrop)" />
-      <image href={photo.src} x="1040" y="20" width="610" height="916" preserveAspectRatio="none" mask="url(#hero-original-mask)" filter="url(#hero-original-light)" onLoad={() => markLoaded(i)} />
+      <image href={photo.src} x="1040" y="0" width="628" height="941" preserveAspectRatio="xMidYMid meet" mask="url(#hero-original-mask)" filter="url(#hero-original-light)" onLoad={() => markLoaded(i)} />
     </svg> : <img
       key={photo.src} ref={element => { images.current[i] = element }} className={`f-hero-visual f-hero-slide ${active === i ? 'is-active' : ''}`}
       src={photo.src} alt={photo.alt} aria-hidden={active !== i}
