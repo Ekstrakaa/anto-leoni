@@ -73,8 +73,8 @@
 
 /* Dos retratos, una misma portada: fundido largo sin mover el contenido. */
 .f-hero-gallery{position:absolute;inset:0;pointer-events:none}
-.f-hero-gallery .f-hero-slide{animation:none;opacity:0;transform:scale(1.025);transition:opacity 1400ms var(--ease),transform 6500ms linear}
-.f-hero-gallery .f-hero-slide.is-active{opacity:1;transform:scale(1)}
+.f-hero-gallery .f-hero-slide{animation:none;opacity:0;transform-origin:75% 40%;transition:opacity 1400ms var(--ease)}
+.f-hero-gallery .f-hero-slide.is-active{opacity:1}
 .f-hero-gallery-controls{position:absolute;right:32px;bottom:28px;z-index:3;display:flex;align-items:center;gap:8px;pointer-events:auto}
 .f-hero-gallery-dots{display:flex;padding:0 6px;border:1px solid #ffffff35;border-radius:30px;background:#1a1424c9;backdrop-filter:blur(12px)}
 .f-hero-gallery-controls button{display:grid;place-items:center;width:44px;height:44px;color:#fff;cursor:pointer}
@@ -86,3 +86,15 @@
 .f-hero-gallery-controls button:disabled{opacity:.35;cursor:default}
 @media(max-width:600px){.f-hero-gallery-controls{right:20px;bottom:16px}.f-hero-editorial .f-hero-content{padding-bottom:85px}.f-hero-editorial .f-hero-visual{object-position:90% center}}
 @media(prefers-reduced-motion:reduce){.f-hero-gallery .f-hero-slide{transform:none;transition:opacity 180ms ease}.f-hero-gallery-dots button>span{transition:none}}
+
+/* Apertura editorial, por líneas y con tiempo para leer. */
+.f-hero h1 .f-hero-title-line{animation:none;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.f-hero h1 .f-hero-title-line>span{animation:hero-type-opening 1600ms var(--ease) both;animation-delay:180ms;transform-origin:0 100%}
+.f-hero h1 .f-hero-title-line:nth-child(2)>span{animation-delay:400ms}
+.f-hero-editorial .f-kicker{animation:hero-detail-opening 1200ms var(--ease) 80ms both}
+.f-hero-editorial .f-hero-content>p:not(.f-hero-next){animation:hero-detail-opening 1400ms var(--ease) 700ms both}
+.f-hero-editorial .f-actions{animation:hero-detail-opening 1400ms var(--ease) 950ms both}
+.f-hero-editorial .f-hero-next{animation:hero-detail-opening 1200ms var(--ease) 1150ms both}
+@keyframes hero-type-opening{from{transform:translateY(112%) rotate(2deg);opacity:0}to{transform:translateY(0) rotate(0);opacity:1}}
+@keyframes hero-detail-opening{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.f-hero h1 .f-hero-title-line>span,.f-hero-editorial .f-kicker,.f-hero-editorial .f-hero-content>p,.f-hero-editorial .f-actions{animation:none!important;transform:none;opacity:1}}

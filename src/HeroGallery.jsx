@@ -8,6 +8,8 @@ const photos = [
 
 export default function HeroGallery() {
   const ref = useRef(null)
+  const images = useRef([])
+  const animations = useRef([])
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(true)
@@ -26,6 +28,27 @@ export default function HeroGallery() {
 
   const ready = loaded.every(Boolean)
   useEffect(() => {
+    if (reduced) {
+      animations.current.forEach(animation => animation?.cancel())
+      return
+    }
+    if (!ready) return
+    animations.current[active]?.cancel()
+    animations.current[active] = images.current[active].animate([
+      { transform: 'scale(1.08)' },
+      { transform: 'scale(1)' },
+    ], { duration: 6500, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'both' })
+  }, [active, ready, reduced])
+
+  useEffect(() => {
+    const animation = animations.current[active]
+    if (!animation) return
+    if (paused || !visible || reduced) animation.pause()
+    else animation.play()
+  }, [active, ready, paused, visible, reduced])
+
+  useEffect(() => () => animations.current.forEach(animation => animation?.cancel()), [])
+  useEffect(() => {
     if (paused || reduced || !visible || !ready) return
     const timer = setInterval(() => {
       if (!document.hidden) setActive(i => (i + 1) % photos.length)
@@ -35,7 +58,7 @@ export default function HeroGallery() {
 
   return <div ref={ref} className="f-hero-gallery" role="region" aria-label="Retratos de Anto Leoni" aria-roledescription="carrusel">
     {photos.map((photo, i) => <img
-      key={photo.src} className={`f-hero-visual f-hero-slide ${active === i ? 'is-active' : ''}`}
+      key={photo.src} ref={element => { images.current[i] = element }} className={`f-hero-visual f-hero-slide ${active === i ? 'is-active' : ''}`}
       src={photo.src} alt={photo.alt} aria-hidden={active !== i}
       fetchPriority={i === 0 ? 'high' : 'low'} decoding="async"
       onLoad={() => setLoaded(current => current.map((value, index) => index === i || value))}
