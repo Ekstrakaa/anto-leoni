@@ -4,6 +4,7 @@ import { Pause, Play } from 'lucide-react'
 const photos = [
   { src: '/media/anto-portada-sentada.png', alt: 'Anto Leoni sentada junto a sus mancuernas, en un estudio de tonos lavanda' },
   { src: '/media/anto-portada-movimiento.png', alt: 'Anto Leoni con una mancuerna, en un estudio de tonos lavanda' },
+  { src: '/media/anto-portada-original.jpg', alt: 'Anto Leoni entrenando con una banda de resistencia, en su fotografía original', portrait: true },
 ]
 
 export default function HeroGallery() {
@@ -14,7 +15,7 @@ export default function HeroGallery() {
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(true)
   const [visible, setVisible] = useState(false)
-  const [loaded, setLoaded] = useState([false, false])
+  const [loaded, setLoaded] = useState(() => photos.map(() => false))
 
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)')
@@ -58,7 +59,7 @@ export default function HeroGallery() {
 
   return <div ref={ref} className="f-hero-gallery" role="region" aria-label="Retratos de Anto Leoni" aria-roledescription="carrusel">
     {photos.map((photo, i) => <img
-      key={photo.src} ref={element => { images.current[i] = element }} className={`f-hero-visual f-hero-slide ${active === i ? 'is-active' : ''}`}
+      key={photo.src} ref={element => { images.current[i] = element }} className={`f-hero-visual f-hero-slide ${photo.portrait ? 'f-hero-slide-original' : ''} ${active === i ? 'is-active' : ''}`}
       src={photo.src} alt={photo.alt} aria-hidden={active !== i}
       fetchPriority={i === 0 ? 'high' : 'low'} decoding="async"
       onLoad={() => setLoaded(current => current.map((value, index) => index === i || value))}
