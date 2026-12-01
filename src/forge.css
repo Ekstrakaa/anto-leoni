@@ -70,3 +70,19 @@
 @media(max-width:600px){.f-hero-editorial{min-height:800px;height:100svh;max-height:none;align-items:end}.f-hero-editorial .f-hero-visual{object-position:70% center}.f-hero-editorial .f-hero-content{width:calc(100% - 40px);padding:330px 0 50px}.f-hero-editorial h1{font-size:clamp(36px,10.8vw,60px);margin-top:20px;margin-bottom:20px}.f-hero-editorial .f-hero-shade{background:linear-gradient(0deg,#141019f2 0%,#141019d0 30%,#14101955 52%,transparent 74%)}.f-hero-editorial .f-hero-content>p{font-size:15px;line-height:1.6;max-width:350px}.f-hero-editorial .f-actions{gap:10px}.f-hero-editorial .f-button{font-size:12px;padding:12px}.f-hero-editorial .f-hero-next{font-size:10px!important}}
 @media(prefers-reduced-motion:reduce){.f-hero-visual{animation:none}}
 @media(max-aspect-ratio:4/3) and (min-width:601px){.f-hero-editorial .f-hero-visual{object-position:80% center}}
+
+/* Dos retratos, una misma portada: fundido largo sin mover el contenido. */
+.f-hero-gallery{position:absolute;inset:0;pointer-events:none}
+.f-hero-gallery .f-hero-slide{animation:none;opacity:0;transform:scale(1.025);transition:opacity 1400ms var(--ease),transform 6500ms linear}
+.f-hero-gallery .f-hero-slide.is-active{opacity:1;transform:scale(1)}
+.f-hero-gallery-controls{position:absolute;right:32px;bottom:28px;z-index:3;display:flex;align-items:center;gap:8px;pointer-events:auto}
+.f-hero-gallery-dots{display:flex;padding:0 6px;border:1px solid #ffffff35;border-radius:30px;background:#1a1424c9;backdrop-filter:blur(12px)}
+.f-hero-gallery-controls button{display:grid;place-items:center;width:44px;height:44px;color:#fff;cursor:pointer}
+.f-hero-gallery-dots button{border:0;background:none}
+.f-hero-gallery-dots button>span{width:7px;height:7px;border-radius:12px;background:#ffffff70;transition:background 200ms ease,transform 200ms var(--ease)}
+.f-hero-gallery-dots button[aria-pressed=true]>span{background:var(--accent);transform:scaleX(2.4)}
+.f-hero-gallery-toggle{border:1px solid #ffffff35;border-radius:50%;background:#1a1424c9;backdrop-filter:blur(12px)}
+.f-hero-gallery-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.f-hero-gallery-controls button:disabled{opacity:.35;cursor:default}
+@media(max-width:600px){.f-hero-gallery-controls{right:20px;bottom:16px}.f-hero-editorial .f-hero-content{padding-bottom:85px}.f-hero-editorial .f-hero-visual{object-position:90% center}}
+@media(prefers-reduced-motion:reduce){.f-hero-gallery .f-hero-slide{transform:none;transition:opacity 180ms ease}.f-hero-gallery-dots button>span{transition:none}}

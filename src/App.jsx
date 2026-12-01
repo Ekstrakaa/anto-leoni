@@ -3,6 +3,7 @@ import { ArrowRight, Check, ChevronLeft, ChevronRight, Menu, X, Plus, Pause, Pla
 import './forge.css'
 import ClientStories, { Reviews } from './ClientStories'
 import CoachGallery from './CoachGallery'
+import HeroGallery from './HeroGallery'
 
 const whatsapp = text => `https://wa.me/34610939223?text=${encodeURIComponent(text)}`
 const contact = whatsapp('Hola Anto, conocí Feel & Move y quiero saber cómo trabajar contigo.')
@@ -36,7 +37,7 @@ function Header(){
  return <header className="f-nav"><div className="f-nav-inner"><a className="f-logo" href="#inicio" aria-label="Anto Leoni Feel and Move, inicio"><BrandDumbbells/><span className="f-brand-name">ANTO <span style={{color:"var(--accent)"}}>LEONI</span><small>FEEL AND MOVE</small></span></a><button ref={toggle} className="f-menu" aria-label={open?'Cerrar menú':'Abrir menú'} aria-expanded={open} aria-controls="f-navigation" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><nav ref={nav} id="f-navigation" className={open?'is-open':''} aria-label="Principal" onKeyDown={e=>{if(e.key==='Escape'){setOpen(false);toggle.current?.focus()}}}>{links.map(([name,url])=><a key={url} href={url} onClick={()=>setOpen(false)}>{name}</a>)}</nav><CTA>Empezar</CTA></div></header>
 }
 function Hero(){
- return <section className="f-hero f-hero-editorial" id="inicio" aria-labelledby="hero-title"><img className="f-hero-visual" src="/media/anto-portada-editorial.png" alt="Anto Leoni entrenando con una mancuerna, en un retrato de estudio" fetchpriority="high"/><div className="f-hero-shade"/><div className="f-hero-content"><span className="f-kicker">ENTRENAMIENTO · SALUD · NUTRICIÓN</span><h1 id="hero-title"><span>EMPEZÁ HOY.</span><span>SENTITE MEJOR.</span></h1><p>Más fuerza, más energía y hábitos que puedas sostener. Anto te acompaña con un plan pensado para vos, desde tu punto de partida.</p><div className="f-actions"><CTA>Empezá con Anto</CTA><CTA secondary href="#metodo">Conocé el método</CTA></div><p className="f-hero-next">Cuatro preguntas para empezar · Sin compromiso</p></div></section>
+ return <section className="f-hero f-hero-editorial" id="inicio" aria-labelledby="hero-title"><HeroGallery/><div className="f-hero-shade"/><div className="f-hero-content"><span className="f-kicker">ENTRENAMIENTO · SALUD · NUTRICIÓN</span><h1 id="hero-title"><span>EMPEZÁ HOY.</span><span>SENTITE MEJOR.</span></h1><p>Más fuerza, más energía y hábitos que puedas sostener. Anto te acompaña con un plan pensado para vos, desde tu punto de partida.</p><div className="f-actions"><CTA>Empezá con Anto</CTA><CTA secondary href="#metodo">Conocé el método</CTA></div><p className="f-hero-next">Cuatro preguntas para empezar · Sin compromiso</p></div></section>
 }
 function MotivationStrip(){
  const [paused,setPaused]=useState(false)
