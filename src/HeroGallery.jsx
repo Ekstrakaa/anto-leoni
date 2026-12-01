@@ -4,7 +4,7 @@ import OriginalHeroPhoto from './OriginalHeroPhoto'
 const photos = [
   { src: '/media/anto-home-sentada-alta.jpg', mask: '/media/anto-home-sentada-mask.png', alt: 'Anto Leoni sentada junto a sus mancuernas, en su foto original con fondo lavanda', original: true, width: 1024, height: 682, edge: 1.1, crop: '320 140 370 500', frame: { x: 1040, y: 120, width: 580, height: 700 } },
   { src: '/media/anto-portada-movimiento.png', alt: 'Anto Leoni con una mancuerna, en un estudio de tonos lavanda' },
-  { src: '/media/anto-home-banda-original.jpeg', mask: '/media/anto-home-banda-mask.png', alt: 'Anto Leoni con banda de resistencia, en su foto original con fondo lavanda', original: true, width: 472, height: 1024, edge: .8, crop: '110 340 250 610', frame: { x: 1140, y: 90, width: 500, height: 790 } },
+  { src: '/media/anto-home-banda-original.jpeg', mask: '/media/anto-home-banda-mask.png', alt: 'Anto Leoni con banda de resistencia, en su foto original con fondo lavanda', original: true, width: 472, height: 1024, edge: 1.4, crop: '110 340 250 610', frame: { x: 1140, y: 90, width: 500, height: 790 } },
 ]
 export default function HeroGallery() {
   const ref = useRef(null)
