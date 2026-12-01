@@ -16,3 +16,13 @@
 @media(max-width:1050px){.f-services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.f-service-cover h3{font-size:38px}}
 @media(max-width:600px){.f-services{padding:75px 0}.f-services-inner{width:calc(100% - 40px)}.f-services-heading{display:block;margin-bottom:30px}.f-services-heading h2{font-size:clamp(53px,14vw,76px)}.f-services-heading>p{margin-top:20px;font-size:15px}.f-services-note{display:block}.f-services-note p{margin-top:8px}.f-services-grid{grid-template-columns:1fr;gap:18px}.f-service-cover h3{font-size:38px}.f-service-card:nth-child(n){transition-delay:0ms}.f-service-details{padding:22px}}
 @media(prefers-reduced-motion:reduce){.f-service-card,.f-service-cta{transition:none!important}.f-service-art{animation:none!important}}
+
+/* Portadas editoriales de cada servicio */
+.f-service-cover{height:360px;background:#1a1021}
+.f-service-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%;transition:transform 1.1s cubic-bezier(.22,1,.36,1);will-change:transform}
+.f-service-cover:after{z-index:1;background:linear-gradient(180deg,#100b1b8c 0%,transparent 30%,#100a19aa 70%,#100a19f2 100%)}
+.f-service-top{text-shadow:0 1px 5px #000}
+.f-service-cover-title{text-shadow:0 2px 12px #0009}
+@media(hover:hover) and (pointer:fine){.f-service-card:hover .f-service-photo{transform:scale(1.055)}}
+@media(max-width:600px){.f-service-cover{height:390px}}
+@media(prefers-reduced-motion:reduce){.f-service-photo{transition:none!important;transform:none!important}}
