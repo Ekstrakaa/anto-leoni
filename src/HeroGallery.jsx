@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
-
+import OriginalHeroPhoto from './OriginalHeroPhoto'
 const photos = [
-  { src: '/media/anto-portada-sentada.png', alt: 'Anto Leoni sentada junto a sus mancuernas, en un estudio de tonos lavanda' },
+  { src: '/media/anto-home-sentada-original.jpeg', mask: '/media/anto-home-sentada-mask.png', alt: 'Anto Leoni sentada junto a sus mancuernas, en su foto original con fondo lavanda', original: true, width: 1024, height: 682, edge: 1.1, crop: '320 140 370 500', frame: { x: 1040, y: 120, width: 580, height: 700 } },
   { src: '/media/anto-portada-movimiento.png', alt: 'Anto Leoni con una mancuerna, en un estudio de tonos lavanda' },
-  { src: '/media/anto-portada-original.jpg', alt: 'Anto Leoni con una banda de resistencia, conservando su fotografía original', original: true },
+  { src: '/media/anto-home-banda-original.jpeg', mask: '/media/anto-home-banda-mask.png', alt: 'Anto Leoni con banda de resistencia, en su foto original con fondo lavanda', original: true, width: 472, height: 1024, edge: .8, crop: '110 340 250 610', frame: { x: 1140, y: 90, width: 500, height: 790 } },
 ]
-
 export default function HeroGallery() {
   const ref = useRef(null)
   const images = useRef([])
@@ -16,7 +15,14 @@ export default function HeroGallery() {
   const [reduced, setReduced] = useState(true)
   const [visible, setVisible] = useState(false)
   const [loaded, setLoaded] = useState(() => photos.map(() => false))
-  const markLoaded = index => setLoaded(current => current.map((value, i) => i === index || value))
+  const loadedParts = useRef({})
+  const markLoaded = (index, part = 'photo') => {
+    const parts = loadedParts.current[index] ||= {}
+    parts[part] = true
+    if (parts.photo && (!photos[index].original || parts.mask)) {
+      setLoaded(current => current.map((value, i) => i === index || value))
+    }
+  }
 
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)')
@@ -59,46 +65,7 @@ export default function HeroGallery() {
   }, [paused, reduced, visible, ready, active])
 
   return <div ref={ref} className="f-hero-gallery" role="region" aria-label="Retratos de Anto Leoni" aria-roledescription="carrusel">
-    {photos.map((photo, i) => photo.original ? <svg
-      key={photo.src} ref={element => { images.current[i] = element }}
-      className={`f-hero-visual f-hero-slide ${active === i ? 'is-active' : ''}`}
-      viewBox="0 0 1672 941" preserveAspectRatio="xMaxYMid slice"
-      role="img" aria-label={photo.alt} aria-hidden={active !== i}
-    >
-      <defs>
-        <radialGradient id="hero-original-backdrop" cx="78%" cy="35%" r="85%">
-          <stop offset="0" stopColor="#34283e" />
-          <stop offset=".48" stopColor="#251d2c" />
-          <stop offset="1" stopColor="#19151e" />
-        </radialGradient>
-        {/* Only the empty sides of the full photograph fade into the backdrop.
-            No segmentation mask touches her face, hair, body or resistance band. */}
-        <linearGradient id="hero-photo-edge" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#000" />
-          <stop offset=".22" stopColor="#fff" />
-          <stop offset=".8" stopColor="#fff" />
-          <stop offset="1" stopColor="#000" />
-        </linearGradient>
-        <mask id="hero-original-mask" maskUnits="userSpaceOnUse" x="1040" y="0" width="628" height="941" style={{maskType:'luminance'}}>
-          <rect x="1040" width="628" height="941" fill="url(#hero-photo-edge)" />
-        </mask>
-        <filter id="hero-original-light" colorInterpolationFilters="sRGB">
-          <feComponentTransfer>
-            <feFuncR type="gamma" amplitude="1.15" exponent=".82" offset="0" />
-            <feFuncG type="gamma" amplitude="1.15" exponent=".82" offset="0" />
-            <feFuncB type="gamma" amplitude="1.15" exponent=".82" offset="0" />
-          </feComponentTransfer>
-          <feColorMatrix type="saturate" values=".95" result="natural-photo" />
-          {/* Tint only cool background pixels; warm skin does not enter this mask. */}
-          <feColorMatrix in="SourceGraphic" type="matrix" result="cool-background" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 0 2 0 0" />
-          <feFlood floodColor="#9b76bd" floodOpacity=".7" result="lavender-tone" />
-          <feComposite in="lavender-tone" in2="cool-background" operator="in" result="background-tone" />
-          <feBlend in="natural-photo" in2="background-tone" mode="screen" />
-        </filter>
-      </defs>
-      <rect width="1672" height="941" fill="url(#hero-original-backdrop)" />
-      <image href={photo.src} x="1040" y="0" width="628" height="941" preserveAspectRatio="xMidYMid meet" mask="url(#hero-original-mask)" filter="url(#hero-original-light)" onLoad={() => markLoaded(i)} />
-    </svg> : <img
+    {photos.map((photo, i) => photo.original ? <OriginalHeroPhoto key={photo.src} photo={photo} index={i} active={active === i} elementRef={element => { images.current[i] = element }} onPartLoaded={part => markLoaded(i, part)} /> : <img
       key={photo.src} ref={element => { images.current[i] = element }} className={`f-hero-visual f-hero-slide ${active === i ? 'is-active' : ''}`}
       src={photo.src} alt={photo.alt} aria-hidden={active !== i}
       fetchPriority={i === 0 ? 'high' : 'low'} decoding="async"
