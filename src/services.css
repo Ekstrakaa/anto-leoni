@@ -81,3 +81,18 @@
 @keyframes goal-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @keyframes goal-number-enter{0%{opacity:0;transform:translateY(24px) scale(.9)}65%{opacity:1}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.plan-dialog[open] .goal-plan-brand,.plan-dialog[open] .goal-plan-header>span,.plan-dialog[open] .goal-plan-header h2,.plan-dialog[open] .goal-plan-header>p,.plan-dialog[open] .goal-plan-number,.plan-dialog[open] .goal-plan-overview,.goal-topic-pending.goal-topic-visible{animation:none!important;opacity:1;transform:none}.goal-topic-pending{opacity:1;transform:none}}
+
+/* Vidrio lavanda y una entrada más pausada para el plan de cinco kilos. */
+.goal-plan-overview{background:linear-gradient(145deg,#ffffffcc,#e3d2f3c9);border:1px solid #fff9;border-radius:12px;box-shadow:0 12px 25px #5f3b8124,inset 0 1px 0 #fff;backdrop-filter:blur(14px)}
+.goal-plan-topics{background:linear-gradient(145deg,#ffffffd9,#f2eaf7bd);border:1px solid #ffffffd9;border-radius:13px;box-shadow:0 15px 32px #56346924,inset 0 1px 0 #fff;backdrop-filter:blur(16px)}
+.goal-plan-grid{gap:9px}
+.goal-plan-topic{padding:10px 9px;border:1px solid #d5c2e6a8;border-radius:9px;background:linear-gradient(145deg,#ffffffd9,#ede4f6b8);box-shadow:0 5px 13px #65477c16,inset 0 1px 0 #fff;backdrop-filter:blur(9px)}
+.goal-plan-icon{background:linear-gradient(145deg,#b77de0,#8051be);box-shadow:0 5px 10px #774ca244,inset 0 1px 0 #ffffff9e}
+.plan-dialog[open] .goal-plan-brand{animation-duration:1s}
+.plan-dialog[open] .goal-plan-header>span{animation-duration:1.05s;animation-delay:200ms}
+.plan-dialog[open] .goal-plan-header h2{animation-duration:1.3s;animation-delay:400ms}
+.plan-dialog[open] .goal-plan-header>p{animation-duration:1.1s;animation-delay:700ms}
+.plan-dialog[open] .goal-plan-number{animation-duration:1.6s;animation-delay:800ms}
+.plan-dialog[open] .goal-plan-overview{animation-duration:1.2s;animation-delay:1050ms}
+.goal-topic-pending.goal-topic-visible{animation-duration:1.05s}
+@media(prefers-reduced-motion:reduce){.plan-dialog[open] .goal-plan-brand,.plan-dialog[open] .goal-plan-header>span,.plan-dialog[open] .goal-plan-header h2,.plan-dialog[open] .goal-plan-header>p,.plan-dialog[open] .goal-plan-number,.plan-dialog[open] .goal-plan-overview,.goal-topic-pending.goal-topic-visible{animation:none!important;opacity:1;transform:none}.goal-topic-pending{opacity:1;transform:none}}
