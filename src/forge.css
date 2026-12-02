@@ -182,3 +182,8 @@
 /* Alineación de los cuatro pasos bajo sus íconos. */
 .f-process-step{text-align:center}
 .f-process-step p{margin-inline:auto}
+
+/* Una transición continua entre Anto y las historias. */
+.f-coach-editorial{margin-bottom:0}
+.f-coach-editorial::after{content:"";position:absolute;z-index:1;pointer-events:none;inset:auto 0 0;height:100px;background:linear-gradient(to bottom,transparent,#08070a)}
+@media(max-width:650px){.f-coach-editorial{margin-bottom:0}}

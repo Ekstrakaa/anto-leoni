@@ -1,4 +1,4 @@
-.story-feature{position:relative;overflow:hidden;padding:clamp(100px,11vw,170px) 0;background:radial-gradient(ellipse at 75% 55%,#26172c 0%,#100b15 45%,#08070a 80%);color:#f9f7fa}
+.story-feature{position:relative;overflow:hidden;padding:clamp(100px,11vw,170px) 0;background:linear-gradient(to bottom,#08070a,transparent 180px),radial-gradient(ellipse at 75% 55%,#26172c 0%,#100b15 45%,#08070a 80%);color:#f9f7fa}
 .story-feature-inner{width:min(1360px,calc(100% - 96px));margin:auto}
 .story-editorial-heading{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:clamp(44px,6vw,80px)}
 .story-editorial-heading h2{font:500 clamp(54px,7vw,100px)/.98 Oswald,sans-serif;letter-spacing:-.025em;margin:20px 0 0}.story-editorial-heading h2 span{color:#bea4ff}
