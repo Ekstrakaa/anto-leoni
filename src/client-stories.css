@@ -20,3 +20,7 @@
 @media(max-width:850px){.story-feature-inner{width:calc(100% - 48px)}.story-experience{grid-template-columns:1fr;gap:38px}.story-details{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;align-items:start}.story-overline,.story-progress,.story-controls,.story-originals,.story-disclaimer{grid-column:1/-1}.story-number{margin:20px 0}.story-details h3{align-self:center}.story-details>p:not(.story-disclaimer){grid-column:1/-1;margin-top:0}.story-originals{justify-self:start}}
 @media(max-width:600px){.story-feature{padding:85px 0}.story-feature-inner{width:calc(100% - 40px)}.story-editorial-heading{display:block;margin-bottom:32px}.story-editorial-heading h2{font-size:clamp(48px,12vw,70px)}.story-editorial-heading>p{margin-top:22px;font-size:14px}.story-frame{padding:10px}.story-frame-top,.story-frame-bottom{font-size:7px;letter-spacing:.06em}.story-photo figcaption{padding:32px 10px 12px;font-size:12px}.story-number{font-size:76px}.story-details h3{font-size:32px}.story-progress{margin-top:23px}}
 @media(prefers-reduced-motion:reduce){.story-photographs,.story-progress button i b.is-running{animation:none}}
+
+/* Presentación limpia para las historias que avanzan automáticamente. */
+.story-details h3{margin-top:30px}
+@media(max-width:850px){.story-details{display:block}.story-details h3{margin-top:26px}.story-details>p:not(.story-disclaimer){margin-top:18px}}
