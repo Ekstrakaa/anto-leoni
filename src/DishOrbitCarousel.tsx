@@ -273,7 +273,7 @@ export function DishOrbitCarousel({
     const fit = () => {
       const w = el.clientWidth
       const h = el.clientHeight
-      el.style.setProperty("--dsh-s", String(Math.min(w / 960, h / 520, 1.6)))
+      el.style.setProperty("--dsh-s", String(Math.min(w / 960, Math.max(h - 180, 300) / 520, 1.6)))
     }
     fit()
     const ro = new ResizeObserver(fit)
@@ -461,6 +461,7 @@ export function DishOrbitCarousel({
       {backdrop ? <img className="dsh-bd" src={backdrop} alt="" width={1200} height={900} /> : null}
       {backdrop ? <div className="dsh-dim" /> : null}
       {backdrop ? <div className="dsh-wash" /> : null}
+      <div className="dish-demo-intro f-reveal"><span className="f-kicker">LA COCINA DE ANTO</span><h2 id="dish-demo-title">UN MUNDO DE <span>SABORES.</span></h2><p>Ideas para disfrutar la comida y cuidarte a tu manera.</p></div>
 
       <div className="dsh-canvas">
         <svg className="dsh-arc" viewBox="0 0 960 520" aria-hidden="true">

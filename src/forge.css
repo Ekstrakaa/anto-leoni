@@ -38,7 +38,7 @@
 @media(hover:hover) and (pointer:fine){.f-button:hover::after{transform:translateX(130%) skewX(-15deg)}.f-button:hover .f-button-arrow{transform:translateX(3px)}.f-button:not(.f-secondary):hover{box-shadow:0 6px 24px #b69cff26}.f-nav nav a:hover::after{transform:scaleX(1);transform-origin:left}.f-food-card:hover>img{transform:scale(1.035)}.f-pillar:hover .f-pillar-info{background:#19151f}.f-package:hover{border-color:#b69cff70;box-shadow:0 12px 40px #b69cff0a}}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference) and (min-width:901px){.f-coach-photo img{height:110%;max-height:none;animation:coach-depth linear both;animation-timeline:view();animation-range:entry 0% exit 100%}@keyframes coach-depth{from{transform:translateY(-8%)}to{transform:translateY(0)}}}}
 @media(prefers-reduced-motion:reduce){.f-word-mask>span,.f-heading.f-pending:not(.f-visible) .f-word-mask>span{transform:none!important;opacity:1!important}.f-heading .f-kicker{opacity:1!important;letter-spacing:3.1px!important}.f-food-card.f-pending{opacity:1!important;transform:none!important}.f-button::after{display:none}.f-pillar.f-pending .f-pillar-image img{transform:none!important}}
-.f-stories-heading.f-pending,.f-review-intro.f-pending,.f-closing.f-pending{opacity:0;transform:translateY(20px);transition:opacity 1050ms var(--ease),transform 1050ms var(--ease)}.f-stories-heading.f-visible,.f-review-intro.f-visible,.f-closing.f-visible{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){.f-stories-heading.f-pending,.f-review-intro.f-pending,.f-closing.f-pending{opacity:1;transform:none}}
+.f-stories-heading.f-pending,.f-review-intro.f-pending,.f-closing-content.f-pending{opacity:0;transform:translateY(20px);transition:opacity 1050ms var(--ease),transform 1050ms var(--ease)}.f-stories-heading.f-visible,.f-review-intro.f-visible,.f-closing-content.f-visible{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){.f-stories-heading.f-pending,.f-review-intro.f-pending,.f-closing-content.f-pending{opacity:1;transform:none}}
 .f-word-mask{margin-right:.17em}.f-word-mask:last-child{margin-right:-.025em}
 .f-hero-poster{opacity:1;transition:opacity 1000ms var(--ease);pointer-events:none}.f-hero-poster.is-hidden{opacity:0}
 .f-hero h1{font-size:clamp(64px,8.1vw,110px);line-height:1.08}.f-hero h1 span{white-space:nowrap}@media(max-width:600px){.f-hero h1{font-size:clamp(35px,11.5vw,68px);line-height:1.12;letter-spacing:-.025em}}
@@ -109,18 +109,27 @@
 .dish-demo-section .dsh-bd{opacity:1;filter:none;transform:none}.dish-demo-section .dsh-wash{background:linear-gradient(90deg,#140a1b22,#1a0b1c22)}.dish-demo-section .dsh-orbit>img,.dish-demo-section .dsh-th img{object-fit:contain;border-radius:0}
 
 /* Cierre de página: luz lavanda en movimiento */
-.f-closing{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;width:100%;min-height:clamp(580px,72vh,780px);margin:60px 0 0;padding:100px 24px;border:0;background:radial-gradient(ellipse at 50% 45%,#543165 0%,#261330 52%,#100917 100%)}
+.f-closing{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;width:100%;min-height:clamp(580px,72vh,780px);margin:0;padding:100px 24px;border:0;background:radial-gradient(ellipse at 50% 45%,#543165 0%,#261330 52%,#100917 100%)}
 .f-closing-glow{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
-.f-closing::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,6,20,.25),rgba(12,5,20,.35));pointer-events:none}
+.f-closing::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#09080b 0%,rgba(9,8,11,.75) 6%,rgba(13,6,20,.25) 25%,rgba(12,5,20,.35) 100%);pointer-events:none}
 .f-closing-content{position:relative;width:min(100%,850px)}
 .f-closing .f-kicker{color:#e1cfff}
 .f-closing h2{font-size:clamp(58px,7vw,108px);line-height:1.04;letter-spacing:-.02em;margin:22px 0 28px}
 .f-closing h2 span{color:#c4a8ff}
 .f-closing p{color:#f6efff;font-size:clamp(16px,1.3vw,19px)}
 .f-closing .f-actions{justify-content:center;flex-wrap:wrap}
-@media(max-width:600px){.f-closing{min-height:580px;margin-top:30px;padding:90px 20px}.f-closing h2{font-size:clamp(48px,12vw,68px)}.f-closing p{font-size:15px}.f-closing .f-actions{gap:10px}}
+@media(max-width:600px){.f-closing{min-height:580px;margin-top:0;padding:90px 20px}.f-closing h2{font-size:clamp(48px,12vw,68px)}.f-closing p{font-size:15px}.f-closing .f-actions{gap:10px}}
 
 /* Un solo fondo continuo para planes, opiniones y preguntas */
 .f-plans-to-faq{background:radial-gradient(ellipse 75% 38% at 50% 12%,#291d37 0%,#100c16 55%,transparent 100%),radial-gradient(ellipse 70% 30% at 50% 57%,#21182c 0%,transparent 100%),#09080b}
 .f-plans-to-faq .f-services,.f-plans-to-faq .f-reviews.f-reviews-showcase{background:transparent}
 .f-plans-to-faq .f-reviews.f-reviews-showcase{padding-top:clamp(60px,7vw,100px);padding-bottom:clamp(60px,7vw,100px)}
+
+/* La cocina y los platos comparten la misma escena */
+.dish-demo-section .dish-demo-intro{position:relative;z-index:2;width:100%;padding:clamp(72px,8vh,100px) 20px 0;pointer-events:none}
+.dish-demo-section .dish-demo-intro h2{margin:12px 0 10px;font-size:clamp(38px,4.4vw,66px);letter-spacing:-.02em}
+.dish-demo-section .dish-demo-intro h2 span{color:#c6aaff}
+.dish-demo-section .dish-demo-intro p{font-size:clamp(13px,1vw,15px)}
+.dish-demo-section .dsh-canvas{top:calc(50% + 80px)}
+@container (max-width:639px){.dish-demo-section .dsh-canvas{top:auto;padding-top:8px}.dish-demo-section .dsh-plates{width:min(46vw,23svh);height:min(46vw,23svh)}.dish-demo-section .dsh-head{height:110px;margin-top:4px}.dish-demo-section .dsh-card{margin-top:4px}}
+@media(max-width:639px){.dish-demo-section .dish-demo-intro{padding:75px 16px 0}.dish-demo-section .dish-demo-intro h2{font-size:clamp(30px,8vw,42px);margin:7px 0}.dish-demo-section .dish-demo-intro p{font-size:12px}}
