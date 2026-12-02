@@ -40,7 +40,7 @@ const services = [
     message: 'Hola Anto, quiero consultar por los planes y la orientación de alimentación.',
   },
   {
-    id: '05', posterLine: 'CUIDARTE A TU MANERA', tag: 'FUERZA · HÁBITOS · BIENESTAR', title: 'ADIÓS', accent: 'CELULITIS', image: '/media/anto-fuerza.jpg', position: '50% 50%',
+    id: '05', posterLine: 'CUIDARTE A TU MANERA', tag: 'FUERZA · HÁBITOS · BIENESTAR', title: 'ADIÓS', accent: 'CELULITIS', image: '/media/anto-playa-original.jpg', position: '50% 50%',
     description: 'Una propuesta para conocer tu piel y sumar hábitos de bienestar a tu ritmo.',
     message: 'Hola Anto, quiero consultar por el plan Adiós celulitis, su contenido y cómo funciona.',
   },
