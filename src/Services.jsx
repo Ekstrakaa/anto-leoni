@@ -95,7 +95,7 @@ function PlanDialog({service, onClose}) {
   const dialog = useRef(null)
   useEffect(() => { if (service && !dialog.current?.open) dialog.current?.showModal() }, [service])
   if (!service) return null
-  return <dialog ref={dialog} className={'plan-dialog' + (service.id === '03' ? ' plan-dialog-goal' : '')} aria-labelledby="plan-dialog-title" onClose={onClose} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
+  return <dialog ref={dialog} className={'plan-dialog' + (service.id === '03' ? ' plan-dialog-goal' : !service.featured ? ' plan-dialog-compact' : '')} aria-labelledby="plan-dialog-title" onClose={onClose} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
     <div className="plan-dialog-shell">
       <button className="plan-close" type="button" onClick={() => dialog.current.close()} aria-label="Cerrar detalle del plan"><X size={21}/></button>
       <div className="plan-gallery"><div className="plan-gallery-frame"><Poster service={service} large/></div></div>

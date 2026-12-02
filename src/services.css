@@ -117,3 +117,26 @@
 /* En pantallas extremadamente bajas o con gran aumento, el contenido sigue siendo accesible. */
 @media(max-height:600px){.plan-dialog-goal{height:auto;max-height:calc(100dvh - 20px);overflow:auto}.plan-dialog-goal .plan-dialog-shell{height:auto}.plan-dialog-goal .goal-plan{height:auto}}
 @media(max-width:700px){.plan-dialog-goal .plan-poster-large img{object-position:center 22%!important}.plan-dialog-goal .plan-dialog-shell{grid-template-rows:clamp(110px,18dvh,155px) minmax(0,1fr)}}
+
+/* Fichas individuales completas a primera vista, como el plan de cinco kilos. */
+.plan-dialog-compact{width:min(1020px,calc(100% - 32px));height:min(820px,calc(100dvh - 32px));max-height:none;overflow:hidden}
+.plan-dialog-compact .plan-dialog-shell{height:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.plan-dialog-compact .plan-gallery,.plan-dialog-compact .plan-gallery-frame,.plan-dialog-compact .plan-poster-large{height:100%;min-height:0}
+.plan-dialog-compact .plan-dialog-content{height:100%;min-height:0;display:flex;flex-direction:column;padding:clamp(35px,5vh,52px) clamp(24px,3vw,40px) clamp(18px,2.5vh,28px)}
+.plan-dialog-compact .plan-dialog-content h2{font-size:clamp(29px,5vh,48px);margin:clamp(8px,1.4vh,14px) 0}
+.plan-dialog-compact .plan-dialog-content p{font-size:clamp(12px,1.8vh,14px);line-height:1.45;margin:0}
+.plan-dialog-compact .plan-dialog-line{margin:clamp(10px,2vh,18px) 0}
+.plan-dialog-compact .plan-detail-label{margin-bottom:5px}
+.plan-dialog-compact .plan-detail-label-list{margin-top:clamp(10px,1.7vh,18px)}
+.plan-dialog-compact .plan-dialog-content h3{font-size:18px;margin:0 0 5px}
+.plan-dialog-compact .plan-dialog-content ul{margin:4px 0 clamp(10px,1.7vh,18px)}
+.plan-dialog-compact .plan-dialog-content li{padding:clamp(6px,1.3vh,10px) 0;font-size:13px}
+.plan-dialog-compact .plan-focus{margin:0 0 clamp(10px,1.5vh,18px)}
+.plan-dialog-compact .plan-dialog-content .plan-focus p{font-size:12px;margin:4px 0 0}
+.plan-dialog-compact .plan-dialog-price{margin-top:auto;padding-top:10px}
+.plan-dialog-compact .plan-dialog-price strong{font-size:clamp(28px,4.5vh,38px)}
+.plan-dialog-compact .plan-dialog-cta{margin-top:10px;min-height:44px;padding:11px 16px}
+.plan-dialog-compact .plan-dialog-content .plan-dialog-note{font-size:11px;line-height:1.35;margin:8px 0 0}
+@media(max-width:700px){.plan-dialog-compact{width:calc(100% - 20px);height:calc(100dvh - 20px)}.plan-dialog-compact .plan-dialog-shell{grid-template-columns:1fr;grid-template-rows:clamp(110px,18dvh,155px) minmax(0,1fr)}.plan-dialog-compact .plan-gallery{height:100%}.plan-dialog-compact .plan-poster-large .plan-poster-copy{bottom:12px;left:18px}.plan-dialog-compact .plan-poster-large .plan-poster-copy strong{font-size:clamp(24px,4vh,34px)}.plan-dialog-compact .plan-poster-copy>span,.plan-dialog-compact .plan-poster-copy small{display:none}.plan-dialog-compact .plan-dialog-content{padding:16px 20px 14px}.plan-dialog-compact .plan-dialog-content h2{font-size:clamp(26px,4vh,34px);margin:7px 0}.plan-dialog-compact .plan-dialog-content p{font-size:12px;line-height:1.4}.plan-dialog-compact .plan-dialog-line{margin:9px 0}.plan-dialog-compact .plan-detail-label-list{margin-top:10px}.plan-dialog-compact .plan-dialog-content li{padding:7px 0;font-size:12px}.plan-dialog-compact .plan-dialog-content ul{margin:3px 0 10px}.plan-dialog-compact .plan-focus{margin-bottom:8px}.plan-dialog-compact .plan-dialog-cta{margin-top:8px}}
+/* Se conserva el acceso al contenido con grandes aumentos o ventanas muy bajas. */
+@media(max-height:600px){.plan-dialog-compact{height:auto;max-height:calc(100dvh - 20px);overflow:auto}.plan-dialog-compact .plan-dialog-shell{height:auto}.plan-dialog-compact .plan-dialog-content{height:auto;min-height:0}}
