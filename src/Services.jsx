@@ -5,84 +5,83 @@ import './services.css'
 const services = [
   {
     id: '01', tag: 'DESDE DONDE ESTÉS', title: 'COACHING', accent: 'ONLINE', image: '/media/anto-barra.jpg', position: '54% 40%',
-    description: 'Entrená con una propuesta pensada para vos, estés donde estés.',
-    intro: 'Una forma cercana de trabajar con Anto, adaptada a tus objetivos, horarios y experiencia.',
-    audience: 'Para vos si buscás acompañamiento personal desde cualquier lugar.',
-    points: ['Tu punto de partida y tus objetivos', 'Entrenamiento adaptado a tu rutina', 'Contacto directo y ajustes a conversar'],
+    description: 'Un acompañamiento personal que se adapta a tu vida, estés donde estés.',
+    intro: 'No importa dónde estés: encontremos una forma de entrenar y cuidarte que tenga sentido para vos.',
+    audience: 'Para vos si querés una guía cercana a distancia y un camino pensado para tu rutina.',
+    points: ['Una conversación sobre tus objetivos y tu experiencia', 'Entrenamiento pensado para tu rutina y tu espacio', 'Contacto y seguimiento a conversar con Anto'],
+    focus: 'Avanzar con una guía que se adapte a tu vida, incluso cuando tus semanas cambian.',
     message: 'Hola Anto, quiero consultar por el coaching online. Estoy en… y mis objetivos son…',
   },
   {
     id: '02', tag: 'ENTRENÁ EN TU ESPACIO', title: 'COACHING', accent: 'EN CASA', image: '/media/anto-plan-casa.jpg', position: '50% 40%',
-    description: 'Dale espacio al movimiento en tu casa, desde tu propio nivel.',
-    intro: 'Una propuesta para entrenar en tu espacio y encontrar una rutina que encaje con tu día a día.',
+    description: 'Hacé espacio para vos con movimiento adaptado a tu casa y a tu ritmo.',
+    intro: 'Tu casa también puede ser el lugar para empezar. Conversemos sobre tu espacio y lo que necesitás.',
     audience: 'Para vos si preferís entrenar en casa y querés consultar la opción presencial.',
-    points: ['Tu espacio y el material disponible', 'Opciones para tu nivel y horarios', 'Cobertura y condiciones a confirmar'],
+    points: ['Tu espacio y el material que tengas disponible', 'Opciones para tu nivel y tus horarios', 'Zona, disponibilidad y condiciones a confirmar'],
+    focus: 'Hacer del movimiento una parte posible de tu día, desde la comodidad de tu casa.',
     message: 'Hola Anto, quiero consultar por el coaching en casa. Vivo en… y me gustaría saber cómo funciona.',
   },
   {
     id: '03', tag: 'UN OBJETIVO A TU RITMO', title: 'TUS PRIMEROS', accent: '5 KILOS', image: '/media/servicio-objetivo.jpg', position: '50% 34%',
     description: 'Un primer objetivo, con una mirada personal y hábitos que puedas sostener.',
-    intro: 'Si querés bajar de peso, podés conversar con Anto sobre un camino que tenga sentido para vos.',
-    audience: 'Para vos si querés empezar con un objetivo claro y acompañamiento cercano.',
-    points: ['Tu historia y punto de partida', 'Hábitos y movimiento para tu rutina', 'Objetivos y tiempos a conversar'],
+    intro: 'Si querés bajar de peso, conversemos sobre un camino que tenga sentido para vos y tu vida.',
+    audience: 'Para vos si querés comenzar con un objetivo claro y sentirte acompañada o acompañado.',
+    points: ['Tu historia, tu punto de partida y tus objetivos', 'Movimiento y hábitos adaptados a tu vida', 'Un proceso y unos tiempos para conversar con Anto'],
+    focus: 'Dar pasos posibles hacia tu objetivo, respetando tu cuerpo y tu propio proceso.',
     message: 'Hola Anto, quiero consultar por un acompañamiento para bajar de peso y saber cómo empezar.',
   },
   {
     id: '04', tag: 'COMER BIEN EN TU DÍA A DÍA', title: 'ALIMENTACIÓN', accent: 'A TU MEDIDA', image: '/media/anto-plan-alimentacion.jpg', position: '52% 45%',
     description: 'Organizá tus comidas con opciones que te gusten y se adapten a tu vida.',
-    intro: 'Conversá con Anto sobre tus gustos, horarios y la forma de organizar tu alimentación cotidiana.',
-    audience: 'Para vos si querés ordenar tu alimentación sin dejar de disfrutarla.',
-    points: ['Tus gustos y hábitos actuales', 'Ideas para organizar tus comidas', 'Propuesta y alcance a definir con Anto'],
+    intro: 'Comer bien también puede ser disfrutar. Hablemos de tus gustos, tus horarios y tu día a día.',
+    audience: 'Para vos si querés ordenar tu alimentación con ideas que encajen en tu rutina.',
+    points: ['Tus gustos y tus hábitos actuales', 'Ideas para organizar tus comidas cotidianas', 'Alcance de la propuesta a definir con Anto'],
+    focus: 'Encontrar una manera de cuidarte que deje espacio para disfrutar la comida.',
     message: 'Hola Anto, quiero consultar por los planes y la orientación de alimentación.',
+  },
+  {
+    id: '05', tag: 'TU CAMINO MÁS COMPLETO', title: 'ACOMPAÑAMIENTO', accent: 'COMPLETO', image: '/media/anto-portada-elegida-sentada.png', position: '65% 45%',
+    description: 'Entrenamiento, alimentación y acompañamiento para trabajar tus objetivos de forma integral.',
+    intro: 'Si querés trabajar todo en conjunto, conversemos sobre una propuesta que reúna las distintas áreas que necesitás.',
+    audience: 'Para vos si buscás integrar movimiento, alimentación y acompañamiento en un mismo camino.',
+    points: ['Entrenamiento adaptado a tus objetivos y tu rutina', 'Orientación para organizar tu alimentación cotidiana', 'Acompañamiento y condiciones a definir con Anto'],
+    focus: 'Una mirada integral para cuidar de vos, paso a paso y con una propuesta pensada para tu vida.',
+    message: 'Hola Anto, quiero consultar por el acompañamiento completo, qué incluye y su precio especial.',
+    featured: true,
   },
 ]
 const whatsapp = message => `https://wa.me/34610939223?text=${encodeURIComponent(message)}`
 
 function Poster({service, large = false}) {
-  return <div className={'plan-poster' + (large ? ' plan-poster-large' : '')}>
+  return <div className={'plan-poster' + (large ? ' plan-poster-large' : '') + (service.featured ? ' plan-poster-featured' : '')}>
     <img src={service.image} alt="" style={{objectPosition: service.position}}/>
-    <div className="plan-poster-top"><span>ANTO LEONI <i>✳</i> FEEL &amp; MOVE</span><span>{service.id} / 04</span></div>
+    <div className="plan-poster-top"><span>ANTO LEONI <i>✳</i> FEEL &amp; MOVE</span><span>{service.id} / 05</span></div>
     <div className="plan-poster-copy"><span>{service.tag}</span><strong>{service.title}<br/><em>{service.accent}</em></strong><small>UN PLAN PENSADO PARA VOS <ArrowUpRight size={15}/></small></div>
   </div>
 }
 
 function PlanDialog({service, onClose}) {
   const dialog = useRef(null)
-  const [slide, setSlide] = useState(0)
   useEffect(() => { if (service && !dialog.current?.open) dialog.current?.showModal() }, [service])
-  useEffect(() => { setSlide(0) }, [service])
   if (!service) return null
   return <dialog ref={dialog} className="plan-dialog" aria-labelledby="plan-dialog-title" onClose={onClose} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
     <div className="plan-dialog-shell">
       <button className="plan-close" type="button" onClick={() => dialog.current.close()} aria-label="Cerrar detalle del plan"><X size={21}/></button>
-      <div className="plan-gallery">
-        <div className="plan-gallery-frame" aria-live="polite">
-          {slide === 0 ? <Poster service={service} large/> : <div className="plan-info-poster">
-            <div className="plan-info-overline">ANTO LEONI <span>✳</span> FEEL &amp; MOVE</div>
-            <span className="plan-info-label">UNA PROPUESTA PARA VOS</span>
-            <h3>EL PLAN,<br/><em>A TU MANERA.</em></h3>
-            <p>{service.audience}</p>
-            <div className="plan-info-points">{service.points.map((point,i) => <div key={point}><span>0{i+1}</span><p>{point}</p></div>)}</div>
-            <small>LOS DETALLES SE CONVERSAN CON ANTO</small>
-          </div>}
-        </div>
-        <div className="plan-gallery-nav" aria-label="Presentación del plan">
-          <button type="button" aria-pressed={slide === 0} onClick={() => setSlide(0)}><span>01</span> PORTADA</button>
-          <button type="button" aria-pressed={slide === 1} onClick={() => setSlide(1)}><span>02</span> CONOCÉ EL PLAN</button>
-          <button type="button" className="plan-next" onClick={() => setSlide(slide === 0 ? 1 : 0)} aria-label={slide === 0 ? 'Ver información del plan' : 'Volver a la portada'}><ArrowRight size={19}/></button>
-        </div>
-      </div>
+      <div className="plan-gallery"><div className="plan-gallery-frame"><Poster service={service} large/></div></div>
       <div className="plan-dialog-content">
         <span className="plan-dialog-kicker">FEEL &amp; MOVE / {service.tag}</span>
         <h2 id="plan-dialog-title">{service.title} <em>{service.accent}</em></h2>
         <p className="plan-dialog-intro">{service.intro}</p>
         <div className="plan-dialog-line"/>
-        <h3>UN PLAN PARA VOS</h3>
+        <span className="plan-detail-label">EL PUNTO DE PARTIDA</span>
+        <h3>¿ES PARA VOS?</h3>
         <p>{service.audience}</p>
+        <span className="plan-detail-label plan-detail-label-list">LO QUE VAMOS A CONVERSAR</span>
         <ul>{service.points.map(point => <li key={point}><Check size={16} aria-hidden="true"/>{point}</li>)}</ul>
-        <div className="plan-dialog-price"><div><span>PRECIO DE EJEMPLO</span><strong>35 €</strong></div><small>Importe, duración y contenido<br/>a confirmar con Anto.</small></div>
-        <a className="plan-dialog-cta" href={whatsapp(service.message)} target="_blank" rel="noreferrer">CONSULTAR ESTE PLAN <ArrowUpRight size={18}/></a>
-        <p className="plan-dialog-note">El botón abre WhatsApp. Conversá con Anto antes de contratar.</p>
+        <div className="plan-focus"><span>LA IDEA</span><p>{service.focus}</p></div>
+        <div className="plan-dialog-price"><div><span>{service.featured ? 'PRECIO ESPECIAL' : 'PRECIO DEL PLAN'}</span><strong>{service.featured ? 'A consultar' : '35 €'}</strong></div><small>{service.featured ? <>Consultá con Anto el precio<br/>y las condiciones especiales.</> : <>Duración y contenido<br/>a conversar con Anto.</>}</small></div>
+        <a className="plan-dialog-cta" href={whatsapp(service.message)} target="_blank" rel="noreferrer">{service.featured ? 'CONSULTAR EL PLAN COMPLETO' : 'CONSULTAR ESTE PLAN'} <ArrowUpRight size={18}/></a>
+        <p className="plan-dialog-note">Se abre WhatsApp con un mensaje preparado. Vos decidís si enviarlo.</p>
       </div>
     </div>
   </dialog>
@@ -90,17 +89,21 @@ function PlanDialog({service, onClose}) {
 
 export default function Services() {
   const [selected, setSelected] = useState(null)
+  const complete = services[4]
   return <section className="f-services" id="acompanamiento" aria-labelledby="services-title">
     <div className="f-services-inner">
       <header className="f-services-heading f-reveal"><div><span className="f-kicker">EL PRIMER PASO ES ELEGIRTE</span><h2 id="services-title">TU CAMINO.<br/><span>TU PLAN.</span></h2></div><p>Elegí lo que querés trabajar. Explorá cada plan y conversemos para encontrar la propuesta que encaje con vos.</p></header>
-      <div className="f-services-note"><span>PRECIOS DE EJEMPLO</span><p>Los 35 € son una referencia visual, no una tarifa confirmada. Anto te informa el precio, la duración y lo que incluye cada propuesta antes de contratar.</p></div>
-      <div className="f-services-grid">{services.map(service => <article className="f-service-card f-reveal" key={service.id}>
+      <div className="f-services-note"><span>UNA PROPUESTA PARA VOS</span><p>Los planes individuales cuestan 35 €. Si querés integrar distintas áreas, consultá el precio especial del acompañamiento completo.</p></div>
+      <div className="f-services-grid">{services.filter(service => !service.featured).map(service => <article className="f-service-card f-reveal" key={service.id}>
         <button type="button" className="plan-card-button" onClick={() => setSelected(service)} aria-label={`Conocer el plan ${service.title} ${service.accent}`}><Poster service={service}/><span className="plan-card-view">VER EL PLAN <ArrowUpRight size={17}/></span></button>
-        <div className="plan-card-summary"><h3>{service.title} {service.accent}</h3><p>{service.description}</p><div><span>PRECIO DE EJEMPLO</span><strong>35 €</strong></div><button type="button" onClick={() => setSelected(service)}>EXPLORAR PLAN <ArrowRight size={16}/></button></div>
+        <div className="plan-card-summary"><h3>{service.title} {service.accent}</h3><p>{service.description}</p><div><span>PRECIO DEL PLAN</span><strong>35 €</strong></div><button type="button" aria-label={`Explorar plan ${service.title} ${service.accent}`} onClick={() => setSelected(service)}>EXPLORAR PLAN <ArrowRight size={16}/></button></div>
       </article>)}</div>
+      <article className="f-service-complete f-reveal">
+        <button type="button" className="complete-poster" onClick={() => setSelected(complete)} aria-label="Conocer el acompañamiento completo"><Poster service={complete}/></button>
+        <div className="complete-copy"><span className="complete-kicker">✳ UNA MIRADA INTEGRAL</span><h3>UN CAMINO.<br/><em>TODO PARA VOS.</em></h3><p>{complete.description} Conversemos sobre una propuesta que se adapte a tu vida.</p><div className="complete-themes"><span>ENTRENAMIENTO</span><span>ALIMENTACIÓN</span><span>ACOMPAÑAMIENTO</span></div><div className="complete-bottom"><div><span>PRECIO ESPECIAL</span><strong>A consultar</strong></div><button type="button" onClick={() => setSelected(complete)}>EXPLORAR PLAN COMPLETO <ArrowRight size={17}/></button></div><small>Precio y condiciones especiales a confirmar con Anto.</small></div>
+      </article>
       <p className="f-services-footnote">La imagen del plan de 5 kilos es una ilustración creada con IA. Cada proceso es diferente: los resultados y tiempos dependen de cada persona.</p>
     </div>
     <PlanDialog service={selected} onClose={() => setSelected(null)}/>
   </section>
 }
-
