@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Check, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, X, Target, Heart, Salad, Dumbbell, CalendarDays, MessageCircle } from 'lucide-react'
 import './services.css'
 
 const services = [
@@ -60,6 +60,27 @@ function Poster({service, large = false}) {
   </div>
 }
 
+const goalTopics = [
+  {Icon: Target, title: 'TU OBJETIVO', text: 'Contame qué querés lograr y desde dónde empezás.'},
+  {Icon: Heart, title: 'TU BIENESTAR', text: 'Un camino que tenga en cuenta cómo te sentís.'},
+  {Icon: Salad, title: 'TUS HÁBITOS', text: 'Hablemos de tu alimentación y tu día a día.'},
+  {Icon: Dumbbell, title: 'MOVIMIENTO', text: 'Opciones para moverte según tu experiencia.'},
+  {Icon: CalendarDays, title: 'TU RITMO', text: 'Tu rutina, tus tiempos y lo que podés sostener.'},
+  {Icon: MessageCircle, title: 'ACOMPAÑAMIENTO', text: 'Conversemos sobre el plan y sus condiciones.'},
+]
+
+function GoalPlanDetails({service}) {
+  return <div className="goal-plan">
+    <div className="goal-plan-brand">ANTO LEONI <span>✳</span> FEEL &amp; MOVE <span>03 / 05</span></div>
+    <div className="goal-plan-header"><span>UN OBJETIVO A TU RITMO</span><h2 id="plan-dialog-title">TUS PRIMEROS <strong>5 KILOS</strong></h2><p>Un camino para cuidarte, con hábitos que puedan acompañarte en tu vida real.</p></div>
+    <div className="goal-plan-main"><div className="goal-plan-number" aria-hidden="true"><strong>5</strong><span>KILOS</span></div><div className="goal-plan-overview"><span>UNA PROPUESTA PERSONAL</span><p>Cada punto de partida es diferente. Vamos a conversar sobre el tuyo.</p></div></div>
+    <div className="goal-plan-topics"><h3>¿QUÉ VAMOS A CONVERSAR?</h3><div className="goal-plan-grid">{goalTopics.map(({Icon,title,text})=><div className="goal-plan-topic" key={title}><span className="goal-plan-icon"><Icon size={18} aria-hidden="true"/></span><div><h4>{title}</h4><p>{text}</p></div></div>)}</div></div>
+    <p className="goal-plan-clarity">El contenido, la duración y el seguimiento se conversan con Anto antes de contratar.</p>
+    <div className="goal-plan-bottom"><div><span>PRECIO DEL PLAN</span><strong>35 €</strong></div><a href={whatsapp(service.message)} target="_blank" rel="noreferrer">CONSULTAR CON ANTO <ArrowUpRight size={17} aria-hidden="true"/></a></div>
+    <p className="goal-plan-note">Se abre WhatsApp con un mensaje preparado. Vos decidís si enviarlo.</p>
+  </div>
+}
+
 function PlanDialog({service, onClose}) {
   const dialog = useRef(null)
   useEffect(() => { if (service && !dialog.current?.open) dialog.current?.showModal() }, [service])
@@ -68,7 +89,7 @@ function PlanDialog({service, onClose}) {
     <div className="plan-dialog-shell">
       <button className="plan-close" type="button" onClick={() => dialog.current.close()} aria-label="Cerrar detalle del plan"><X size={21}/></button>
       <div className="plan-gallery"><div className="plan-gallery-frame"><Poster service={service} large/></div></div>
-      <div className="plan-dialog-content">
+      {service.id === '03' ? <GoalPlanDetails service={service}/> : <div className="plan-dialog-content">
         <span className="plan-dialog-kicker">FEEL &amp; MOVE / {service.tag}</span>
         <h2 id="plan-dialog-title">{service.title} <em>{service.accent}</em></h2>
         <p className="plan-dialog-intro">{service.intro}</p>
@@ -82,7 +103,7 @@ function PlanDialog({service, onClose}) {
         <div className="plan-dialog-price"><div><span>{service.featured ? 'PRECIO ESPECIAL' : 'PRECIO DEL PLAN'}</span><strong>{service.featured ? 'A consultar' : '35 €'}</strong></div><small>{service.featured ? <>Consultá con Anto el precio<br/>y las condiciones especiales.</> : <>Duración y contenido<br/>a conversar con Anto.</>}</small></div>
         <a className="plan-dialog-cta" href={whatsapp(service.message)} target="_blank" rel="noreferrer">{service.featured ? 'CONSULTAR EL PLAN COMPLETO' : 'CONSULTAR ESTE PLAN'} <ArrowUpRight size={18}/></a>
         <p className="plan-dialog-note">Se abre WhatsApp con un mensaje preparado. Vos decidís si enviarlo.</p>
-      </div>
+      </div>}
     </div>
   </dialog>
 }
