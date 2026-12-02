@@ -20,7 +20,7 @@ const services = [
     message: 'Hola Anto, quiero consultar por el coaching en casa. Vivo en… y me gustaría saber cómo funciona.',
   },
   {
-    id: '03', tag: 'UN OBJETIVO A TU RITMO', title: 'TUS PRIMEROS', accent: '5 KILOS', image: '/media/anto-plan-objetivo-real.jpg', position: '50% 34%',
+    id: '03', tag: 'UN OBJETIVO A TU RITMO', title: 'TUS PRIMEROS', accent: '5 KILOS', image: '/media/servicio-objetivo.jpg', position: '50% 34%',
     description: 'Un primer objetivo, con una mirada personal y hábitos que puedas sostener.',
     intro: 'Si querés bajar de peso, podés conversar con Anto sobre un camino que tenga sentido para vos.',
     audience: 'Para vos si querés empezar con un objetivo claro y acompañamiento cercano.',
@@ -98,7 +98,7 @@ export default function Services() {
         <button type="button" className="plan-card-button" onClick={() => setSelected(service)} aria-label={`Conocer el plan ${service.title} ${service.accent}`}><Poster service={service}/><span className="plan-card-view">VER EL PLAN <ArrowUpRight size={17}/></span></button>
         <div className="plan-card-summary"><h3>{service.title} {service.accent}</h3><p>{service.description}</p><div><span>PRECIO DE EJEMPLO</span><strong>35 €</strong></div><button type="button" onClick={() => setSelected(service)}>EXPLORAR PLAN <ArrowRight size={16}/></button></div>
       </article>)}</div>
-      <p className="f-services-footnote">Cada proceso es diferente. Los resultados y tiempos dependen de cada persona; conversá con Anto sobre lo que necesitás.</p>
+      <p className="f-services-footnote">La imagen del plan de 5 kilos es una ilustración creada con IA. Cada proceso es diferente: los resultados y tiempos dependen de cada persona.</p>
     </div>
     <PlanDialog service={selected} onClose={() => setSelected(null)}/>
   </section>
