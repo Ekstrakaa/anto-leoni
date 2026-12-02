@@ -40,7 +40,7 @@ const services = [
     message: 'Hola Anto, quiero consultar por los planes y la orientación de alimentación.',
   },
   {
-    id: '05', posterLine: 'CUIDARTE A TU MANERA', tag: 'FUERZA · HÁBITOS · BIENESTAR', title: 'ADIÓS', accent: 'CELULITIS', image: '/media/anto-playa-original.jpg', position: '50% 50%',
+    id: '05', posterLine: 'CUIDARTE A TU MANERA', tag: 'FUERZA · HÁBITOS · BIENESTAR', title: 'ADIÓS', accent: 'CELULITIS', image: '/media/anto-playa-retoque.png', position: '50% 65%',
     description: 'Una propuesta para conocer tu piel y sumar hábitos de bienestar a tu ritmo.',
     message: 'Hola Anto, quiero consultar por el plan Adiós celulitis, su contenido y cómo funciona.',
   },
@@ -189,7 +189,7 @@ export default function Services() {
         <button type="button" className="plan-card-button" onClick={() => setSelected(service)} aria-label={`Conocer el plan ${service.title} ${service.accent}`}><Poster service={service}/></button>
         <div className="plan-card-summary"><h3>{service.title} {service.accent}</h3><p>{service.description}</p><div><span>PRECIO DEL PLAN</span><strong>35 €</strong></div><button type="button" aria-label={`Explorar plan ${service.title} ${service.accent}`} onClick={() => setSelected(service)}>EXPLORAR PLAN <ArrowRight size={16}/></button></div>
       </article>)}</div>
-      <p className="f-services-footnote">Las imágenes de los planes de 5 kilos, alimentación y bienestar digestivo incluyen composiciones creadas con IA. Cada proceso es diferente: los resultados y tiempos dependen de cada persona.</p>
+      <p className="f-services-footnote">Las imágenes de los planes de 5 kilos, alimentación, celulitis y bienestar digestivo incluyen ediciones o composiciones creadas con IA. Cada proceso es diferente: los resultados y tiempos dependen de cada persona.</p>
     </div>
     <PlanDialog service={selected} onClose={() => setSelected(null)}/>
   </section>
