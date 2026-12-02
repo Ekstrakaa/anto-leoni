@@ -69,6 +69,13 @@ void main() {
   col = mix(col, u_colors[2], smoothstep(-0.3, 0.4, n3) * 0.6);
   col = mix(col, u_colors[3], smoothstep(0.0, 0.7, n1 * n2) * 0.5);
 
+  // Dos focos lavanda se desplazan lentamente por la escena.
+  vec2 lightA = vec2(0.50 * sin(t * 0.8), 0.22 * cos(t * 0.6));
+  vec2 lightB = vec2(0.68 * cos(t * 0.55), 0.24 * sin(t * 0.7));
+  float bloomA = 1.0 - smoothstep(0.05, 0.95, length(p - lightA));
+  float bloomB = 1.0 - smoothstep(0.05, 0.85, length(p - lightB));
+  col += u_colors[1] * bloomA * 0.30 + u_colors[0] * bloomB * 0.20;
+
   float glow = smoothstep(0.8, 0.0, dist) * 0.3;
   col += u_colors[1] * glow;
 
@@ -128,7 +135,7 @@ export default function ClosingGlow() {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const draw = () => {
       gl.uniform2f(resolution, canvas.width, canvas.height)
-      gl.uniform1f(time, elapsed * 0.00055)
+      gl.uniform1f(time, elapsed * 0.0028)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
     }
     const tick = now => {
