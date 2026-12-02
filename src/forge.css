@@ -119,3 +119,8 @@
 .f-closing p{color:#f6efff;font-size:clamp(16px,1.3vw,19px)}
 .f-closing .f-actions{justify-content:center;flex-wrap:wrap}
 @media(max-width:600px){.f-closing{min-height:580px;margin-top:30px;padding:90px 20px}.f-closing h2{font-size:clamp(48px,12vw,68px)}.f-closing p{font-size:15px}.f-closing .f-actions{gap:10px}}
+
+/* Un solo fondo continuo para planes, opiniones y preguntas */
+.f-plans-to-faq{background:radial-gradient(ellipse 75% 38% at 50% 12%,#291d37 0%,#100c16 55%,transparent 100%),radial-gradient(ellipse 70% 30% at 50% 57%,#21182c 0%,transparent 100%),#09080b}
+.f-plans-to-faq .f-services,.f-plans-to-faq .f-reviews.f-reviews-showcase{background:transparent}
+.f-plans-to-faq .f-reviews.f-reviews-showcase{padding-top:clamp(60px,7vw,100px);padding-bottom:clamp(60px,7vw,100px)}
