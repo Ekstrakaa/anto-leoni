@@ -45,14 +45,9 @@ const services = [
     message: 'Hola Anto, quiero consultar por el plan Adiós celulitis, su contenido y cómo funciona.',
   },
   {
-    id: '06', posterLine: 'TODO TU CAMINO, JUNTO', tag: 'TU CAMINO MÁS COMPLETO', title: 'ACOMPAÑAMIENTO', accent: 'COMPLETO', image: '/media/anto-portada-elegida-sentada.png', position: '65% 45%',
-    description: 'Entrenamiento, alimentación y acompañamiento para trabajar tus objetivos de forma integral.',
-    intro: 'Si querés trabajar todo en conjunto, conversemos sobre una propuesta que reúna las distintas áreas que necesitás.',
-    audience: 'Para vos si buscás integrar movimiento, alimentación y acompañamiento en un mismo camino.',
-    points: ['Entrenamiento adaptado a tus objetivos y tu rutina', 'Orientación para organizar tu alimentación cotidiana', 'Acompañamiento y condiciones a definir con Anto'],
-    focus: 'Una mirada integral para cuidar de vos, paso a paso y con una propuesta pensada para tu vida.',
-    message: 'Hola Anto, quiero consultar por el acompañamiento completo, qué incluye y su precio especial.',
-    featured: true,
+    id: '06', posterLine: 'ESCUCHÁ TU CUERPO', tag: 'BIENESTAR DIGESTIVO', title: 'BYE BYE', accent: 'INFLAMACIÓN', image: '/media/plan-bienestar-digestivo.png', position: '45% 35%',
+    description: 'Un espacio para conversar sobre bienestar digestivo y hábitos que encajen en tu día a día.',
+    message: 'Hola Anto, quiero consultar por el plan Bye bye inflamación, su contenido y cómo funciona.',
   },
 ]
 const whatsapp = message => `https://wa.me/34610939223?text=${encodeURIComponent(message)}`
@@ -82,9 +77,18 @@ const skinTopics = [
   {Icon: CalendarDays, title: 'TU RUTINA', text: 'Hábitos posibles para tu día a día.'},
   {Icon: MessageCircle, title: 'ACOMPAÑAMIENTO', text: 'Conversá con Anto sobre el plan.'},
 ]
+const digestionTopics = [
+  {Icon: Salad, title: 'ALIMENTACIÓN', text: 'Conversá sobre tus comidas y preferencias.'},
+  {Icon: Target, title: 'TU PUNTO DE PARTIDA', text: 'Contale a Anto cómo te sentís.'},
+  {Icon: Heart, title: 'HÁBITOS', text: 'Explorá cambios posibles en tu día a día.'},
+  {Icon: CalendarDays, title: 'DESCANSO Y RUTINA', text: 'Tu descanso y tus horarios también importan.'},
+  {Icon: Dumbbell, title: 'MOVIMIENTO', text: 'Encontrá una forma de moverte a tu ritmo.'},
+  {Icon: MessageCircle, title: 'ACOMPAÑAMIENTO', text: 'Consultá el alcance del plan con Anto.'},
+]
 function GoalPlanDetails({service}) {
   const isSkin = service.id === '05'
-  const topics = isSkin ? skinTopics : goalTopics
+  const isDigestion = service.id === '06'
+  const topics = isDigestion ? digestionTopics : isSkin ? skinTopics : goalTopics
   const detailsRef = useRef(null)
   useEffect(() => {
     const root = detailsRef.current?.closest('dialog')
@@ -98,8 +102,8 @@ function GoalPlanDetails({service}) {
   }, [])
   return <div className="goal-plan" ref={detailsRef}>
     <div className="goal-plan-brand">ANTO LEONI <span>✳</span> FEEL &amp; MOVE <span>{service.id} / 06</span></div>
-    <div className="goal-plan-header"><span>{service.tag}</span><h2 id="plan-dialog-title">{service.title} <strong>{service.accent}</strong></h2><p>{isSkin ? "Cuidá tu piel y sentite bien con hábitos pensados para tu vida." : "Un camino para cuidarte, con hábitos que puedan acompañarte en tu vida real."}</p></div>
-    <div className="goal-plan-main"><div className={"goal-plan-number" + (isSkin ? " goal-plan-skin-mark" : "")} aria-hidden="true">{isSkin ? <strong>✳</strong> : <><strong>5</strong><span>KILOS</span></>}</div><div className="goal-plan-overview"><span>UNA PROPUESTA PERSONAL</span><p>{isSkin ? "La celulitis es natural. Conversemos sobre tus objetivos y cómo acompañarte." : "Cada punto de partida es diferente. Vamos a conversar sobre el tuyo."}</p></div></div>
+    <div className="goal-plan-header"><span>{service.tag}</span><h2 id="plan-dialog-title">{service.title} <strong>{service.accent}</strong></h2><p>{isDigestion ? "Escuchá tu cuerpo y descubrí hábitos que se adapten a tu vida." : isSkin ? "Cuidá tu piel y sentite bien con hábitos pensados para tu vida." : "Un camino para cuidarte, con hábitos que puedan acompañarte en tu vida real."}</p></div>
+    <div className="goal-plan-main"><div className={"goal-plan-number" + (isSkin || isDigestion ? " goal-plan-skin-mark" : "")} aria-hidden="true">{isSkin || isDigestion ? <strong>✳</strong> : <><strong>5</strong><span>KILOS</span></>}</div><div className="goal-plan-overview"><span>UNA PROPUESTA PERSONAL</span><p>{isDigestion ? "Cada cuerpo es distinto. Conversemos sobre tus hábitos y lo que necesitás." : isSkin ? "La celulitis es natural. Conversemos sobre tus objetivos y cómo acompañarte." : "Cada punto de partida es diferente. Vamos a conversar sobre el tuyo."}</p></div></div>
     <div className="goal-plan-topics"><h3>¿QUÉ VAMOS A CONVERSAR?</h3><div className="goal-plan-grid">{topics.map(({Icon,title,text}, index)=><div className="goal-plan-topic" key={title} style={{'--goal-delay':`${1100+index*180}ms`}}><span className="goal-plan-icon"><Icon size={18} aria-hidden="true"/></span><div><h4>{title}</h4><p>{text}</p></div></div>)}</div></div>
     <p className="goal-plan-clarity">El contenido, la duración y el seguimiento se conversan con Anto antes de contratar.</p>
     <div className="goal-plan-bottom"><div><span>PRECIO DEL PLAN</span><strong>35 €</strong></div><a href={whatsapp(service.message)} target="_blank" rel="noreferrer" aria-label="Consultar con Anto por WhatsApp; el mensaje no se envía automáticamente">CONSULTAR CON ANTO <ArrowUpRight size={17} aria-hidden="true"/></a></div>
@@ -110,11 +114,11 @@ function PlanDialog({service, onClose}) {
   const dialog = useRef(null)
   useEffect(() => { if (service && !dialog.current?.open) dialog.current?.showModal() }, [service])
   if (!service) return null
-  return <dialog ref={dialog} className={'plan-dialog' + (['03', '05'].includes(service.id) ? ' plan-dialog-goal' : !service.featured ? ' plan-dialog-compact' : '')} aria-labelledby="plan-dialog-title" onClose={onClose} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
+  return <dialog ref={dialog} className={'plan-dialog' + (['03', '05', '06'].includes(service.id) ? ' plan-dialog-goal' : !service.featured ? ' plan-dialog-compact' : '')} aria-labelledby="plan-dialog-title" onClose={onClose} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
     <div className="plan-dialog-shell">
       <button className="plan-close" type="button" onClick={() => dialog.current.close()} aria-label="Cerrar detalle del plan"><X size={21}/></button>
       <div className="plan-gallery"><div className="plan-gallery-frame"><Poster service={service} large/></div></div>
-      {['03', '05'].includes(service.id) ? <GoalPlanDetails service={service}/> : <div className="plan-dialog-content">
+      {['03', '05', '06'].includes(service.id) ? <GoalPlanDetails service={service}/> : <div className="plan-dialog-content">
         <span className="plan-dialog-kicker">FEEL &amp; MOVE / {service.tag}</span>
         <h2 id="plan-dialog-title">{service.title} <em>{service.accent}</em></h2>
         <p className="plan-dialog-intro">{service.intro}</p>
@@ -135,20 +139,15 @@ function PlanDialog({service, onClose}) {
 
 export default function Services() {
   const [selected, setSelected] = useState(null)
-  const complete = services.find(service => service.featured)
   return <section className="f-services" id="acompanamiento" aria-labelledby="services-title">
     <div className="f-services-inner">
       <header className="f-services-heading f-reveal"><div><span className="f-kicker">EL PRIMER PASO ES ELEGIRTE</span><h2 id="services-title">TU CAMINO.<br/><span>TU PLAN.</span></h2></div><p>Elegí el plan que más te resuene. Explorá cada propuesta y conversemos para encontrar el camino que encaje con vos.</p></header>
-      <div className="f-services-note"><span>UNA PROPUESTA PARA VOS</span><p>Los planes individuales cuestan 35 €. Si querés integrar distintas áreas, consultá el precio especial del acompañamiento completo.</p></div>
+      <div className="f-services-note"><span>UNA PROPUESTA PARA VOS</span><p>Cada plan cuesta 35 €. Elegí el que más conecte con lo que necesitás y conversá con Anto.</p></div>
       <div className="f-services-grid">{services.filter(service => !service.featured).map(service => <article className="f-service-card f-reveal" key={service.id}>
         <button type="button" className="plan-card-button" onClick={() => setSelected(service)} aria-label={`Conocer el plan ${service.title} ${service.accent}`}><Poster service={service}/></button>
         <div className="plan-card-summary"><h3>{service.title} {service.accent}</h3><p>{service.description}</p><div><span>PRECIO DEL PLAN</span><strong>35 €</strong></div><button type="button" aria-label={`Explorar plan ${service.title} ${service.accent}`} onClick={() => setSelected(service)}>EXPLORAR PLAN <ArrowRight size={16}/></button></div>
       </article>)}</div>
-      <article className="f-service-complete f-reveal">
-        <button type="button" className="complete-poster" onClick={() => setSelected(complete)} aria-label="Conocer el acompañamiento completo"><Poster service={complete}/></button>
-        <div className="complete-copy"><span className="complete-kicker">✳ UNA MIRADA INTEGRAL</span><h3>UN CAMINO.<br/><em>TODO PARA VOS.</em></h3><p>{complete.description} Conversemos sobre una propuesta que se adapte a tu vida.</p><div className="complete-themes"><span>ENTRENAMIENTO</span><span>ALIMENTACIÓN</span><span>ACOMPAÑAMIENTO</span></div><div className="complete-bottom"><div><span>PRECIO ESPECIAL</span><strong>A consultar</strong></div><button type="button" onClick={() => setSelected(complete)}>EXPLORAR PLAN COMPLETO <ArrowRight size={17}/></button></div><small>Precio y condiciones especiales a confirmar con Anto.</small></div>
-      </article>
-      <p className="f-services-footnote">Las imágenes de los planes de 5 kilos, alimentación y celulitis incluyen composiciones creadas con IA. Cada proceso es diferente: los resultados y tiempos dependen de cada persona.</p>
+      <p className="f-services-footnote">Las imágenes de los planes de 5 kilos, alimentación, celulitis y bienestar digestivo incluyen composiciones creadas con IA. Cada proceso es diferente: los resultados y tiempos dependen de cada persona.</p>
     </div>
     <PlanDialog service={selected} onClose={() => setSelected(null)}/>
   </section>
