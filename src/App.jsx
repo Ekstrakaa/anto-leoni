@@ -29,7 +29,7 @@ const process = [
 ]
 const pillars = [
  {title:'Entrenamiento',url:'/entrenamiento/', image:'/media/anto-hero-cutout.png', cls:'cutout-card', alt:'Anto entrenando con una mancuerna, recortada sin fondo', facts:[['ENFOQUE','Fuerza y movimiento'],['LUGAR','Casa o gimnasio'],['NIVEL','Tu punto de partida'],['GUÍA','Con Anto']]},
- {title:'Alimentación',url:'/alimentacion/', image:'/media/comida-real.jpg',alt:'Una comida real preparada por Anto',facts:[['ENFOQUE','Hábitos sostenibles'],['COMIDAS','Opciones reales'],['GUSTOS','También cuentan'],['OBJETIVO','Tu vida cotidiana']]},
+ {title:'Alimentación',url:'/alimentacion/', image:'/media/plato-comida-unificado.png',alt:'Ilustración creada con IA de un plato de pollo y verduras inspirado en la cocina de Anto',cls:'food-card',facts:[['ENFOQUE','Hábitos sostenibles'],['COMIDAS','Opciones reales'],['GUSTOS','También cuentan'],['OBJETIVO','Tu vida cotidiana']]},
  {title:'Bienestar',url:'/bienestar/', image:'/media/anto-calma.jpg',alt:'Anto dedicando un momento a la calma al aire libre',facts:[['ENFOQUE','Cuidarte cada día'],['RITMO','El que puedas sostener'],['ESPACIO','Para escucharte'],['CAMINO','Paso a paso']]},
 ]
 function Heading({label,children}) { return <div className="f-heading f-reveal"><span className="f-kicker">{label}</span><h2 aria-label={typeof children==="string"?children:undefined}>{typeof children==="string"?children.split(" ").map((word,i)=><span className="f-word-mask" key={i} aria-hidden="true"><span style={{"--word-delay":`${i*90}ms`}}>{word}</span>{" "}</span>):children}</h2></div> }
