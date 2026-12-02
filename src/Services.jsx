@@ -31,7 +31,7 @@ const services = [
     message: 'Hola Anto, quiero consultar por un acompañamiento para bajar de peso y saber cómo empezar.',
   },
   {
-    id: '04', tag: 'COMER BIEN EN TU DÍA A DÍA', title: 'ALIMENTACIÓN', accent: 'A TU MEDIDA', image: '/media/anto-plan-alimentacion.jpg', position: '52% 45%',
+    id: '04', tag: 'COMER BIEN EN TU DÍA A DÍA', title: 'ALIMENTACIÓN', accent: 'A TU MEDIDA', image: '/media/anto-alimentacion-editorial.png', detailImage: '/media/portada-alimentacion-bodegon.png', position: '52% 45%',
     description: 'Organizá tus comidas con opciones que te gusten y se adapten a tu vida.',
     intro: 'Comer bien también puede ser disfrutar. Hablemos de tus gustos, tus horarios y tu día a día.',
     audience: 'Para vos si querés ordenar tu alimentación con ideas que encajen en tu rutina.',
@@ -53,8 +53,8 @@ const services = [
 const whatsapp = message => `https://wa.me/34610939223?text=${encodeURIComponent(message)}`
 
 function Poster({service, large = false}) {
-  return <div className={'plan-poster' + (large ? ' plan-poster-large' : '') + (service.featured ? ' plan-poster-featured' : '')}>
-    <img src={service.image} alt="" style={{objectPosition: service.position}}/>
+  return <div className={'plan-poster' + (large ? ' plan-poster-large' : '') + (service.featured ? ' plan-poster-featured' : '') + (service.id === '04' && large ? ' plan-poster-nutrition' : '')}>
+    <img src={large && service.detailImage ? service.detailImage : service.image} alt="" style={{objectPosition: large && service.detailImage ? "center center" : service.position}}/>
     <div className="plan-poster-top"><span>ANTO LEONI <i>✳</i> FEEL &amp; MOVE</span><span>{service.id} / 05</span></div>
     <div className="plan-poster-copy"><span>{service.tag}</span><strong>{service.title}<br/><em>{service.accent}</em></strong><small>UN PLAN PENSADO PARA VOS <ArrowUpRight size={15}/></small></div>
   </div>
@@ -92,7 +92,7 @@ export default function Services() {
   const complete = services[4]
   return <section className="f-services" id="acompanamiento" aria-labelledby="services-title">
     <div className="f-services-inner">
-      <header className="f-services-heading f-reveal"><div><span className="f-kicker">EL PRIMER PASO ES ELEGIRTE</span><h2 id="services-title">TU CAMINO.<br/><span>TU PLAN.</span></h2></div><p>Elegí lo que querés trabajar. Explorá cada plan y conversemos para encontrar la propuesta que encaje con vos.</p></header>
+      <header className="f-services-heading f-reveal"><div><span className="f-kicker">EL PRIMER PASO ES ELEGIRTE</span><h2 id="services-title">TU CAMINO.<br/><span>TU PLAN.</span></h2></div><p>Elegí el plan que más te resuene. Explorá cada propuesta y conversemos para encontrar el camino que encaje con vos.</p></header>
       <div className="f-services-note"><span>UNA PROPUESTA PARA VOS</span><p>Los planes individuales cuestan 35 €. Si querés integrar distintas áreas, consultá el precio especial del acompañamiento completo.</p></div>
       <div className="f-services-grid">{services.filter(service => !service.featured).map(service => <article className="f-service-card f-reveal" key={service.id}>
         <button type="button" className="plan-card-button" onClick={() => setSelected(service)} aria-label={`Conocer el plan ${service.title} ${service.accent}`}><Poster service={service}/><span className="plan-card-view">VER EL PLAN <ArrowUpRight size={17}/></span></button>
@@ -102,7 +102,7 @@ export default function Services() {
         <button type="button" className="complete-poster" onClick={() => setSelected(complete)} aria-label="Conocer el acompañamiento completo"><Poster service={complete}/></button>
         <div className="complete-copy"><span className="complete-kicker">✳ UNA MIRADA INTEGRAL</span><h3>UN CAMINO.<br/><em>TODO PARA VOS.</em></h3><p>{complete.description} Conversemos sobre una propuesta que se adapte a tu vida.</p><div className="complete-themes"><span>ENTRENAMIENTO</span><span>ALIMENTACIÓN</span><span>ACOMPAÑAMIENTO</span></div><div className="complete-bottom"><div><span>PRECIO ESPECIAL</span><strong>A consultar</strong></div><button type="button" onClick={() => setSelected(complete)}>EXPLORAR PLAN COMPLETO <ArrowRight size={17}/></button></div><small>Precio y condiciones especiales a confirmar con Anto.</small></div>
       </article>
-      <p className="f-services-footnote">La imagen del plan de 5 kilos es una ilustración creada con IA. Cada proceso es diferente: los resultados y tiempos dependen de cada persona.</p>
+      <p className="f-services-footnote">Las imágenes de los planes de 5 kilos y alimentación incluyen composiciones creadas con IA. Cada proceso es diferente: los resultados y tiempos dependen de cada persona.</p>
     </div>
     <PlanDialog service={selected} onClose={() => setSelected(null)}/>
   </section>

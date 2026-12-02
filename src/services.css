@@ -48,3 +48,8 @@
 @media(hover:hover) and (pointer:fine){.complete-poster:hover img{transform:scale(1.05)}.complete-bottom button:hover{background:#d0c0ff}}
 @media(max-width:700px){.plan-gallery{height:480px;min-height:0}.plan-gallery-frame{height:100%}.plan-gallery .plan-poster-large{min-height:0;height:100%}.plan-dialog-content{padding:30px 24px 32px}.plan-close{position:absolute;float:none;top:12px;right:12px;margin:0}.f-service-complete{grid-template-columns:1fr}.complete-poster .plan-poster{height:330px;min-height:0}.complete-copy{padding:28px 24px 30px}.complete-bottom{align-items:flex-start;flex-direction:column}.complete-bottom button{width:100%}}
 @media(prefers-reduced-motion:reduce){.plan-dialog[open] .plan-dialog-shell{animation:none}.complete-poster .plan-poster img{transition:none!important}}
+/* La portada de alimentación tiene una identidad editorial propia. */
+.plan-poster-nutrition:after{background:linear-gradient(180deg,#27182a55 0%,transparent 34%,#301b22a3 68%,#1d111df5 100%)}
+.plan-poster-nutrition .plan-poster-copy strong{font-family:Georgia,serif;font-weight:700;letter-spacing:-.04em;line-height:1.04;font-size:clamp(35px,4vw,51px)}
+.plan-poster-nutrition .plan-poster-copy strong em{color:#ffd3ad;font-style:italic}
+.plan-poster-nutrition .plan-poster-copy>span,.plan-poster-nutrition .plan-poster-top i{color:#ffcca9}
