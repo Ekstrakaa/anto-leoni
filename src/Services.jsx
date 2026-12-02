@@ -87,8 +87,7 @@ function GoalPlanDetails({service}) {
     <div className="goal-plan-main"><div className="goal-plan-number" aria-hidden="true"><strong>5</strong><span>KILOS</span></div><div className="goal-plan-overview"><span>UNA PROPUESTA PERSONAL</span><p>Cada punto de partida es diferente. Vamos a conversar sobre el tuyo.</p></div></div>
     <div className="goal-plan-topics"><h3>¿QUÉ VAMOS A CONVERSAR?</h3><div className="goal-plan-grid">{goalTopics.map(({Icon,title,text}, index)=><div className="goal-plan-topic" key={title} style={{'--goal-delay':`${1100+index*180}ms`}}><span className="goal-plan-icon"><Icon size={18} aria-hidden="true"/></span><div><h4>{title}</h4><p>{text}</p></div></div>)}</div></div>
     <p className="goal-plan-clarity">El contenido, la duración y el seguimiento se conversan con Anto antes de contratar.</p>
-    <div className="goal-plan-bottom"><div><span>PRECIO DEL PLAN</span><strong>35 €</strong></div><a href={whatsapp(service.message)} target="_blank" rel="noreferrer">CONSULTAR CON ANTO <ArrowUpRight size={17} aria-hidden="true"/></a></div>
-    <p className="goal-plan-note">Se abre WhatsApp con un mensaje preparado. Vos decidís si enviarlo.</p>
+    <div className="goal-plan-bottom"><div><span>PRECIO DEL PLAN</span><strong>35 €</strong></div><a href={whatsapp(service.message)} target="_blank" rel="noreferrer" aria-label="Consultar con Anto por WhatsApp; el mensaje no se envía automáticamente">CONSULTAR CON ANTO <ArrowUpRight size={17} aria-hidden="true"/></a></div>
   </div>
 }
 
