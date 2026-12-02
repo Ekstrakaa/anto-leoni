@@ -11,7 +11,6 @@ export default function HeroGallery() {
   const images = useRef([])
   const animations = useRef([])
   const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(true)
   const [visible, setVisible] = useState(false)
   const [loaded, setLoaded] = useState(() => photos.map(() => false))
@@ -44,18 +43,18 @@ export default function HeroGallery() {
   useEffect(() => {
     const animation = animations.current[active]
     if (!animation) return
-    if (paused || !visible || reduced) animation.pause()
+    if (!visible || reduced) animation.pause()
     else animation.play()
-  }, [active, ready, paused, visible, reduced])
+  }, [active, ready, visible, reduced])
 
   useEffect(() => () => animations.current.forEach(animation => animation?.cancel()), [])
   useEffect(() => {
-    if (paused || reduced || !visible || !ready) return
+    if (reduced || !visible || !ready) return
     const timer = setInterval(() => {
       if (!document.hidden) setActive(i => (i + 1) % photos.length)
     }, 6500)
     return () => clearInterval(timer)
-  }, [paused, reduced, visible, ready, active])
+  }, [reduced, visible, ready, active])
 
   return <div ref={ref} className="f-hero-gallery" role="region" aria-label="Retratos de Anto Leoni" aria-roledescription="carrusel">
     {photos.map((photo, i) => <img
@@ -64,11 +63,5 @@ export default function HeroGallery() {
       fetchPriority={i === 0 ? 'high' : 'low'} decoding="async"
       onLoad={() => markLoaded(i)}
     />)}
-    <div className="f-hero-gallery-controls">
-      <div className="f-hero-gallery-dots">
-        {photos.map((photo, i) => <button key={photo.src} aria-label={`Ver retrato ${i + 1} de Anto`} aria-pressed={i === active} disabled={!loaded[i]} onClick={() => { setActive(i); setPaused(true) }}><span /></button>)}
-      </div>
-      {!reduced && <button className="f-hero-gallery-toggle" aria-label={paused ? 'Reanudar retratos de portada' : 'Pausar retratos de portada'} onClick={() => setPaused(value => !value)}>{paused ? <Play size={15} /> : <Pause size={15} />}</button>}
-    </div>
   </div>
 }
