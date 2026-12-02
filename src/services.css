@@ -96,3 +96,23 @@
 .plan-dialog[open] .goal-plan-overview{animation-duration:1.2s;animation-delay:1050ms}
 .goal-topic-pending.goal-topic-visible{animation-duration:1.05s}
 @media(prefers-reduced-motion:reduce){.plan-dialog[open] .goal-plan-brand,.plan-dialog[open] .goal-plan-header>span,.plan-dialog[open] .goal-plan-header h2,.plan-dialog[open] .goal-plan-header>p,.plan-dialog[open] .goal-plan-number,.plan-dialog[open] .goal-plan-overview,.goal-topic-pending.goal-topic-visible{animation:none!important;opacity:1;transform:none}.goal-topic-pending{opacity:1;transform:none}}
+
+/* Ficha de cinco kilos: todo visible en una sola ventana. */
+.plan-dialog-goal{width:min(1020px,calc(100% - 32px));height:min(820px,calc(100dvh - 32px));max-height:none;overflow:hidden}
+.plan-dialog-goal .plan-dialog-shell{height:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.plan-dialog-goal .plan-gallery,.plan-dialog-goal .plan-gallery-frame,.plan-dialog-goal .plan-poster-large{height:100%;min-height:0}
+.plan-dialog-goal .goal-plan{height:100%;min-height:0;display:flex;flex-direction:column;padding:clamp(15px,2.4vh,24px) clamp(20px,2.6vw,32px);overflow:visible}
+.plan-dialog-goal .goal-plan-header{margin-top:clamp(10px,2vh,20px)}
+.plan-dialog-goal .goal-plan-header h2{font-size:clamp(29px,4.4vh,45px);margin:7px 0 4px}
+.plan-dialog-goal .goal-plan-header>p{margin-top:7px;font-size:12px;line-height:1.35}
+.plan-dialog-goal .goal-plan-main{margin:clamp(8px,1.3vh,14px) 0;grid-template-columns:clamp(70px,12vh,110px) 1fr;gap:12px}
+.plan-dialog-goal .goal-plan-number strong{font-size:clamp(75px,13vh,120px)}
+.plan-dialog-goal .goal-plan-number span{font-size:clamp(14px,2vh,18px)}
+.plan-dialog-goal .goal-plan-overview{padding:10px 13px}.plan-dialog-goal .goal-plan-overview p{margin-top:5px;font-size:12px;line-height:1.35}
+.plan-dialog-goal .goal-plan-topics{padding:clamp(10px,1.5vh,15px)}.plan-dialog-goal .goal-plan-topics h3{margin-bottom:8px;font-size:17px}
+.plan-dialog-goal .goal-plan-grid{grid-template-columns:1fr 1fr;gap:6px}
+.plan-dialog-goal .goal-plan-topic{padding:7px;gap:7px}.plan-dialog-goal .goal-plan-icon{width:26px;height:26px}.plan-dialog-goal .goal-plan-icon svg{width:16px;height:16px}.plan-dialog-goal .goal-plan-topic h4{font-size:12px}.plan-dialog-goal .goal-plan-topic p{font-size:11px;line-height:1.3}
+.plan-dialog-goal .goal-plan-clarity{margin:8px 0;font-size:10px;line-height:1.3}.plan-dialog-goal .goal-plan-bottom{margin-top:auto;padding-top:9px}.plan-dialog-goal .goal-plan-note{margin-top:6px}
+@media(max-width:700px){.plan-dialog-goal{width:calc(100% - 20px);height:calc(100dvh - 20px)}.plan-dialog-goal .plan-dialog-shell{grid-template-columns:1fr;grid-template-rows:clamp(115px,20dvh,175px) minmax(0,1fr)}.plan-dialog-goal .plan-gallery{height:100%}.plan-dialog-goal .plan-poster-large .plan-poster-copy{bottom:12px;left:18px}.plan-dialog-goal .plan-poster-large .plan-poster-copy strong{font-size:clamp(24px,4vh,34px)}.plan-dialog-goal .plan-poster-copy>span,.plan-dialog-goal .plan-poster-copy small{display:none}.plan-dialog-goal .goal-plan{padding:12px 16px}.plan-dialog-goal .goal-plan-header{margin-top:6px}.plan-dialog-goal .goal-plan-header h2{font-size:clamp(25px,3.8vh,34px);margin:5px 0 3px}.plan-dialog-goal .goal-plan-header>p{margin-top:4px;font-size:11px}.plan-dialog-goal .goal-plan-main{margin:7px 0;grid-template-columns:70px 1fr}.plan-dialog-goal .goal-plan-number strong{font-size:clamp(62px,10vh,90px)}.plan-dialog-goal .goal-plan-overview{padding:8px 10px}.plan-dialog-goal .goal-plan-topic{padding:6px}.plan-dialog-goal .goal-plan-bottom a{min-height:42px}}
+/* En pantallas extremadamente bajas o con gran aumento, el contenido sigue siendo accesible. */
+@media(max-height:600px){.plan-dialog-goal{height:auto;max-height:calc(100dvh - 20px);overflow:auto}.plan-dialog-goal .plan-dialog-shell{height:auto}.plan-dialog-goal .goal-plan{height:auto}}

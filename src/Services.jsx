@@ -96,7 +96,7 @@ function PlanDialog({service, onClose}) {
   const dialog = useRef(null)
   useEffect(() => { if (service && !dialog.current?.open) dialog.current?.showModal() }, [service])
   if (!service) return null
-  return <dialog ref={dialog} className="plan-dialog" aria-labelledby="plan-dialog-title" onClose={onClose} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
+  return <dialog ref={dialog} className={'plan-dialog' + (service.id === '03' ? ' plan-dialog-goal' : '')} aria-labelledby="plan-dialog-title" onClose={onClose} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
     <div className="plan-dialog-shell">
       <button className="plan-close" type="button" onClick={() => dialog.current.close()} aria-label="Cerrar detalle del plan"><X size={21}/></button>
       <div className="plan-gallery"><div className="plan-gallery-frame"><Poster service={service} large/></div></div>
@@ -127,7 +127,7 @@ export default function Services() {
       <header className="f-services-heading f-reveal"><div><span className="f-kicker">EL PRIMER PASO ES ELEGIRTE</span><h2 id="services-title">TU CAMINO.<br/><span>TU PLAN.</span></h2></div><p>Elegí el plan que más te resuene. Explorá cada propuesta y conversemos para encontrar el camino que encaje con vos.</p></header>
       <div className="f-services-note"><span>UNA PROPUESTA PARA VOS</span><p>Los planes individuales cuestan 35 €. Si querés integrar distintas áreas, consultá el precio especial del acompañamiento completo.</p></div>
       <div className="f-services-grid">{services.filter(service => !service.featured).map(service => <article className="f-service-card f-reveal" key={service.id}>
-        <button type="button" className="plan-card-button" onClick={() => setSelected(service)} aria-label={`Conocer el plan ${service.title} ${service.accent}`}><Poster service={service}/><span className="plan-card-view">VER EL PLAN <ArrowUpRight size={17}/></span></button>
+        <button type="button" className="plan-card-button" onClick={() => setSelected(service)} aria-label={`Conocer el plan ${service.title} ${service.accent}`}><Poster service={service}/></button>
         <div className="plan-card-summary"><h3>{service.title} {service.accent}</h3><p>{service.description}</p><div><span>PRECIO DEL PLAN</span><strong>35 €</strong></div><button type="button" aria-label={`Explorar plan ${service.title} ${service.accent}`} onClick={() => setSelected(service)}>EXPLORAR PLAN <ArrowRight size={16}/></button></div>
       </article>)}</div>
       <article className="f-service-complete f-reveal">
