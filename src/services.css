@@ -145,3 +145,8 @@
 .goal-plan-skin-mark strong{font-size:clamp(72px,12vh,112px);letter-spacing:0;color:#a35cc8}
 .plan-dialog-goal .goal-plan-word-mark strong{font-size:clamp(27px,4.5vh,46px);line-height:1;letter-spacing:-.03em;color:#a35cc8}
 @media(min-width:1051px){.f-services-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.f-services-grid .plan-poster-copy strong{font-size:clamp(32px,3vw,42px)}.f-services-grid .plan-card-summary{padding:20px}}
+.plan-poster-digestion:after{background:linear-gradient(90deg,#24132bb8 0%,#24132b55 37%,transparent 67%),linear-gradient(180deg,#1d102960,transparent 35%,#130c1888)}
+.plan-dialog-goal .plan-poster-digestion .plan-poster-copy{top:25%;bottom:auto;left:5%;right:auto;width:42%}
+.plan-dialog-goal .plan-poster-digestion .plan-poster-copy strong{font-size:clamp(21px,2.4vw,35px);line-height:1.04}
+.plan-poster-message{max-width:180px;margin:12px 0 0;color:#fff;font:500 clamp(11px,1vw,13px)/1.45 'Public Sans',sans-serif;text-wrap:balance}
+@media(max-width:700px){.plan-dialog-goal .plan-poster-digestion .plan-poster-copy{top:auto;bottom:12px;left:18px;width:auto;right:18px}.plan-dialog-goal .plan-poster-digestion .plan-poster-copy strong{font-size:clamp(22px,3.8vh,32px)}.plan-poster-digestion .plan-poster-message{display:none}}

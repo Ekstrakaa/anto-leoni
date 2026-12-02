@@ -53,10 +53,10 @@ const services = [
 const whatsapp = message => `https://wa.me/34610939223?text=${encodeURIComponent(message)}`
 
 function Poster({service, large = false}) {
-  return <div className={'plan-poster' + (large ? ' plan-poster-large' : '') + (service.featured ? ' plan-poster-featured' : '') + (service.id === '04' && large ? ' plan-poster-nutrition' : '')}>
+  return <div className={'plan-poster' + (large ? ' plan-poster-large' : '') + (service.featured ? ' plan-poster-featured' : '') + (service.id === '04' && large ? ' plan-poster-nutrition' : '') + (service.id === '06' && large ? ' plan-poster-digestion' : '')}>
     <img src={large && service.detailImage ? service.detailImage : service.image} alt="" style={{objectPosition: large && service.detailImage ? "center center" : service.position}}/>
     <div className="plan-poster-top"><span>ANTO LEONI <i>✳</i> FEEL &amp; MOVE</span><span>{service.id} / 06</span></div>
-    <div className="plan-poster-copy"><span>{service.tag}</span><strong>{service.title}<br/><em>{service.accent}</em></strong><small>{service.posterLine} <ArrowUpRight size={15}/></small></div>
+    <div className="plan-poster-copy"><span>{service.tag}</span><strong>{service.title}<br/><em>{service.accent}</em></strong>{service.id === '06' && large ? <p className="plan-poster-message">Sentirte bien empieza por escucharte. Un plan pensado para vos.</p> : <small>{service.posterLine} <ArrowUpRight size={15}/></small>}</div>
   </div>
 }
 
