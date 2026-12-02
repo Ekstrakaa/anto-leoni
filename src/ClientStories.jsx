@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import photoBounds from './client-photo-bounds.json'
-import { ArrowUpRight, ChevronLeft, ChevronRight, Star, Pause, Play } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, Star } from 'lucide-react'
 
 // Incorporar únicamente reseñas reales y su enlace público de origen.
 const googleReviews = []
@@ -40,13 +40,12 @@ const demoReviews = [
  {name:'Ejemplo 04',topic:'ALIMENTACIÓN',text:'Me gusta pensar en comidas que encajen con mis gustos y mis horarios. Cuidarme también puede ser algo que disfrute.'},
 ]
 export function Reviews(){
- const [paused,setPaused]=useState(false)
  const demo=googleReviews.length===0
  const reviews=demo?demoReviews:googleReviews
  return <div className="f-reviews f-reviews-showcase" aria-labelledby="reviews-title">
   <div className="f-review-intro"><span className="f-kicker">{demo?'VISTA PREVIA · RESEÑAS SIMULADAS':'EXPERIENCIAS CON ANTO'}</span><h3 id="reviews-title">LA CONFIANZA<br/><span>SE CONSTRUYE.</span></h3><p>Entrenar, cuidarte y sentirte acompañado.<br/>Un espacio para contar cómo se vive el proceso.</p>{demo&&<small>Textos de ejemplo para mostrar el diseño. No son opiniones reales ni valoraciones de Google.</small>}</div>
-  <div className={`f-review-window ${paused?'is-paused':''}`}><div className={`f-review-track ${reviews.length>1?'is-moving':''}`}>{[0,...(reviews.length>1?[1]:[])].map(copy=><div className="f-review-group" key={copy} aria-hidden={copy===1?true:undefined} inert={copy===1?'':undefined}>{reviews.map((review,i)=><article className="f-review-card" key={review.url||i}><header><span className="f-review-avatar" aria-hidden="true">{demo?String(i+1).padStart(2,'0'):review.name.slice(0,1)}</span><div><strong>{review.name}</strong><small>{demo?'Reseña simulada':'Reseña en Google'}</small></div></header><div aria-label={demo?'5 estrellas de ejemplo':`${review.rating} de 5 estrellas`} className="f-review-stars">{Array.from({length:5},(_,n)=><Star key={n} size={15} fill={n<(demo?5:review.rating)?'currentColor':'none'} aria-hidden="true"/>)}</div><blockquote>{review.text}</blockquote><footer>{demo?<span>{review.topic}</span>:<a href={review.url} target="_blank" rel="noreferrer" tabIndex={copy===1?-1:undefined}>Ver en Google <ArrowUpRight size={14}/></a>}</footer></article>)}</div>)}</div></div>
-  <div className="f-review-bottom"><span>{demo?'Así se verán las futuras opiniones de tus clientes.':'Cada experiencia tiene su propia historia.'}</span>{reviews.length>1&&<button className="f-review-pause" onClick={()=>setPaused(p=>!p)}>{paused?<Play size={14}/>:<Pause size={14}/>} {paused?'Reanudar':'Pausar movimiento'}</button>}</div>
+  <div className="f-review-window" tabIndex={0} aria-label="Reseñas: enfocar o pasar el cursor para pausar"><div className={`f-review-track ${reviews.length>1?'is-moving':''}`}>{[0,...(reviews.length>1?[1]:[])].map(copy=><div className="f-review-group" key={copy} aria-hidden={copy===1?true:undefined} inert={copy===1?'':undefined}>{reviews.map((review,i)=><article className="f-review-card" key={review.url||i}><header><span className="f-review-avatar" aria-hidden="true">{demo?String(i+1).padStart(2,'0'):review.name.slice(0,1)}</span><div><strong>{review.name}</strong><small>{demo?'Reseña simulada':'Reseña en Google'}</small></div></header><div aria-label={demo?'5 estrellas de ejemplo':`${review.rating} de 5 estrellas`} className="f-review-stars">{Array.from({length:5},(_,n)=><Star key={n} size={15} fill={n<(demo?5:review.rating)?'currentColor':'none'} aria-hidden="true"/>)}</div><blockquote>{review.text}</blockquote><footer>{demo?<span>{review.topic}</span>:<a href={review.url} target="_blank" rel="noreferrer" tabIndex={copy===1?-1:undefined}>Ver en Google <ArrowUpRight size={14}/></a>}</footer></article>)}</div>)}</div></div>
+  <div className="f-review-bottom"><span>{demo?'Así se verán las futuras opiniones de tus clientes.':'Cada experiencia tiene su propia historia.'}</span></div>
   {!demo&&googleProfileUrl&&<a className="f-text-link" href={googleProfileUrl} target="_blank" rel="noreferrer">Compartí tu experiencia en Google <ArrowUpRight size={16}/></a>}
  </div>
 }
