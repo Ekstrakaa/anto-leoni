@@ -107,3 +107,15 @@
 .dish-demo-section .dsh-orbit>img{object-fit:cover;border-radius:50%}.dish-demo-section .dsh-th img{object-fit:cover;border-radius:50%}.dish-demo-section .dsh-card{padding-top:22px}.dish-demo-section .dsh-chef{color:#fff}.dish-demo-section .dsh-desc{color:#f4edf7}
 .dish-demo-section .dsh-more{display:inline-block;margin-top:18px;color:#d4beff;font-size:11px;font-weight:600;text-decoration:none}.dish-demo-section .dsh-more:hover{text-decoration:underline}.dish-demo-section .dsh-more:focus-visible{outline:2px solid #d4beff;outline-offset:3px}
 .dish-demo-section .dsh-bd{opacity:1;filter:none;transform:none}.dish-demo-section .dsh-wash{background:linear-gradient(90deg,#140a1b22,#1a0b1c22)}.dish-demo-section .dsh-orbit>img,.dish-demo-section .dsh-th img{object-fit:contain;border-radius:0}
+
+/* Cierre de página: luz lavanda en movimiento */
+.f-closing{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;width:100%;min-height:clamp(580px,72vh,780px);margin:60px 0 0;padding:100px 24px;border:0;background:radial-gradient(ellipse at 50% 45%,#543165 0%,#261330 52%,#100917 100%)}
+.f-closing-glow{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.f-closing::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,6,20,.25),rgba(12,5,20,.35));pointer-events:none}
+.f-closing-content{position:relative;width:min(100%,850px)}
+.f-closing .f-kicker{color:#e1cfff}
+.f-closing h2{font-size:clamp(58px,7vw,108px);line-height:1.04;letter-spacing:-.02em;margin:22px 0 28px}
+.f-closing h2 span{color:#c4a8ff}
+.f-closing p{color:#f6efff;font-size:clamp(16px,1.3vw,19px)}
+.f-closing .f-actions{justify-content:center;flex-wrap:wrap}
+@media(max-width:600px){.f-closing{min-height:580px;margin-top:30px;padding:90px 20px}.f-closing h2{font-size:clamp(48px,12vw,68px)}.f-closing p{font-size:15px}.f-closing .f-actions{gap:10px}}
