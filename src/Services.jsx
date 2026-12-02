@@ -45,7 +45,7 @@ const services = [
     message: 'Hola Anto, quiero consultar por el plan Adiós celulitis, su contenido y cómo funciona.',
   },
   {
-    id: '06', posterLine: 'ESCUCHÁ TU CUERPO', tag: 'BIENESTAR DIGESTIVO', title: 'BYE BYE', accent: 'INFLAMACIÓN', image: '/media/plan-bienestar-digestivo.png', position: '45% 35%',
+    id: '06', posterLine: 'ESCUCHÁ TU CUERPO', tag: 'BIENESTAR DIGESTIVO', title: 'BYE BYE', accent: 'INFLAMACIÓN', image: '/media/anto-bienestar-foto-fondo.png', position: '50% 25%',
     description: 'Un espacio para conversar sobre bienestar digestivo y hábitos que encajen en tu día a día.',
     message: 'Hola Anto, quiero consultar por el plan Bye bye inflamación, su contenido y cómo funciona.',
   },
