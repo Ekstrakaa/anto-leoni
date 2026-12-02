@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Check, X, Target, Heart, Salad, Dumbbell, CalendarDays, MessageCircle } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, X, Target, Heart, Salad, Dumbbell, CalendarDays, MessageCircle, Globe, Home, ClipboardList, Clock, UtensilsCrossed, ShoppingBasket } from 'lucide-react'
 import './services.css'
 
 const services = [
@@ -85,10 +85,52 @@ const digestionTopics = [
   {Icon: Dumbbell, title: 'MOVIMIENTO', text: 'Encontrá una forma de moverte a tu ritmo.'},
   {Icon: MessageCircle, title: 'ACOMPAÑAMIENTO', text: 'Consultá el alcance del plan con Anto.'},
 ]
+const individualDetails = {
+  '01': {
+    intro: 'Una guía cercana para entrenar y cuidarte desde donde estés.',
+    mark: '1:1',
+    overview: 'Contame tus objetivos, tu experiencia y cómo es tu semana.',
+    topics: [
+      {Icon: Globe, title: 'A DISTANCIA', text: 'Una propuesta online, estés donde estés.'},
+      {Icon: Target, title: 'TUS OBJETIVOS', text: 'Conversemos sobre tu punto de partida.'},
+      {Icon: Dumbbell, title: 'TU ENTRENAMIENTO', text: 'Opciones para tu nivel y tu espacio.'},
+      {Icon: CalendarDays, title: 'TU SEMANA', text: 'Movimiento pensado para tus horarios.'},
+      {Icon: MessageCircle, title: 'CONTACTO CON ANTO', text: 'Consultá cómo será la comunicación.'},
+      {Icon: ClipboardList, title: 'SEGUIMIENTO', text: 'Conversemos sobre revisiones y ajustes.'},
+    ],
+  },
+  '02': {
+    intro: 'Hacé lugar para moverte en casa, con una propuesta a tu ritmo.',
+    mark: 'CASA',
+    overview: 'Contame dónde vivís, qué espacio tenés y cómo te gusta entrenar.',
+    topics: [
+      {Icon: Home, title: 'TU ESPACIO', text: 'Hablemos del lugar donde querés moverte.'},
+      {Icon: Dumbbell, title: 'TU MATERIAL', text: 'Revisemos qué equipo tenés disponible.'},
+      {Icon: Target, title: 'TU NIVEL', text: 'Opciones según tu experiencia y objetivos.'},
+      {Icon: Clock, title: 'TUS HORARIOS', text: 'Una rutina que encaje en tu semana.'},
+      {Icon: Globe, title: 'DISPONIBILIDAD', text: 'Consultá la zona y la opción presencial.'},
+      {Icon: MessageCircle, title: 'CON ANTO', text: 'Acordá el formato y las condiciones.'},
+    ],
+  },
+  '04': {
+    intro: 'Comer bien también puede ser disfrutar lo que hay en tu plato.',
+    mark: 'VOS',
+    overview: 'Hablemos de tus gustos, tus horarios y la forma en que comés hoy.',
+    topics: [
+      {Icon: Heart, title: 'TUS GUSTOS', text: 'La comida que disfrutás también cuenta.'},
+      {Icon: Salad, title: 'TUS HÁBITOS', text: 'Conversemos sobre tu punto de partida.'},
+      {Icon: CalendarDays, title: 'TU SEMANA', text: 'Ideas para organizar tus comidas.'},
+      {Icon: ShoppingBasket, title: 'TU DÍA A DÍA', text: 'Opciones para tus compras y horarios.'},
+      {Icon: UtensilsCrossed, title: 'A TU MANERA', text: 'Buscá variedad que encaje en tu rutina.'},
+      {Icon: MessageCircle, title: 'CON ANTO', text: 'Consultá el alcance de la propuesta.'},
+    ],
+  },
+}
 function GoalPlanDetails({service}) {
   const isSkin = service.id === '05'
   const isDigestion = service.id === '06'
-  const topics = isDigestion ? digestionTopics : isSkin ? skinTopics : goalTopics
+  const individual = individualDetails[service.id]
+  const topics = individual?.topics ?? (isDigestion ? digestionTopics : isSkin ? skinTopics : goalTopics)
   const detailsRef = useRef(null)
   useEffect(() => {
     const root = detailsRef.current?.closest('dialog')
@@ -102,8 +144,8 @@ function GoalPlanDetails({service}) {
   }, [])
   return <div className="goal-plan" ref={detailsRef}>
     <div className="goal-plan-brand">ANTO LEONI <span>✳</span> FEEL &amp; MOVE <span>{service.id} / 06</span></div>
-    <div className="goal-plan-header"><span>{service.tag}</span><h2 id="plan-dialog-title">{service.title} <strong>{service.accent}</strong></h2><p>{isDigestion ? "Escuchá tu cuerpo y descubrí hábitos que se adapten a tu vida." : isSkin ? "Cuidá tu piel y sentite bien con hábitos pensados para tu vida." : "Un camino para cuidarte, con hábitos que puedan acompañarte en tu vida real."}</p></div>
-    <div className="goal-plan-main"><div className={"goal-plan-number" + (isSkin || isDigestion ? " goal-plan-skin-mark" : "")} aria-hidden="true">{isSkin || isDigestion ? <strong>✳</strong> : <><strong>5</strong><span>KILOS</span></>}</div><div className="goal-plan-overview"><span>UNA PROPUESTA PERSONAL</span><p>{isDigestion ? "Cada cuerpo es distinto. Conversemos sobre tus hábitos y lo que necesitás." : isSkin ? "La celulitis es natural. Conversemos sobre tus objetivos y cómo acompañarte." : "Cada punto de partida es diferente. Vamos a conversar sobre el tuyo."}</p></div></div>
+    <div className="goal-plan-header"><span>{service.tag}</span><h2 id="plan-dialog-title">{service.title} <strong>{service.accent}</strong></h2><p>{individual?.intro ?? (isDigestion ? "Escuchá tu cuerpo y descubrí hábitos que se adapten a tu vida." : isSkin ? "Cuidá tu piel y sentite bien con hábitos pensados para tu vida." : "Un camino para cuidarte, con hábitos que puedan acompañarte en tu vida real.")}</p></div>
+    <div className="goal-plan-main"><div className={"goal-plan-number" + (isSkin || isDigestion || individual ? " goal-plan-skin-mark" : "") + (individual ? " goal-plan-word-mark" : "")} aria-hidden="true">{individual ? <strong>{individual.mark}</strong> : isSkin || isDigestion ? <strong>✳</strong> : <><strong>5</strong><span>KILOS</span></>}</div><div className="goal-plan-overview"><span>UNA PROPUESTA PERSONAL</span><p>{individual?.overview ?? (isDigestion ? "Cada cuerpo es distinto. Conversemos sobre tus hábitos y lo que necesitás." : isSkin ? "La celulitis es natural. Conversemos sobre tus objetivos y cómo acompañarte." : "Cada punto de partida es diferente. Vamos a conversar sobre el tuyo.")}</p></div></div>
     <div className="goal-plan-topics"><h3>¿QUÉ VAMOS A CONVERSAR?</h3><div className="goal-plan-grid">{topics.map(({Icon,title,text}, index)=><div className="goal-plan-topic" key={title} style={{'--goal-delay':`${1100+index*180}ms`}}><span className="goal-plan-icon"><Icon size={18} aria-hidden="true"/></span><div><h4>{title}</h4><p>{text}</p></div></div>)}</div></div>
     <p className="goal-plan-clarity">El contenido, la duración y el seguimiento se conversan con Anto antes de contratar.</p>
     <div className="goal-plan-bottom"><div><span>PRECIO DEL PLAN</span><strong>35 €</strong></div><a href={whatsapp(service.message)} target="_blank" rel="noreferrer" aria-label="Consultar con Anto por WhatsApp; el mensaje no se envía automáticamente">CONSULTAR CON ANTO <ArrowUpRight size={17} aria-hidden="true"/></a></div>
@@ -114,11 +156,11 @@ function PlanDialog({service, onClose}) {
   const dialog = useRef(null)
   useEffect(() => { if (service && !dialog.current?.open) dialog.current?.showModal() }, [service])
   if (!service) return null
-  return <dialog ref={dialog} className={'plan-dialog' + (['03', '05', '06'].includes(service.id) ? ' plan-dialog-goal' : !service.featured ? ' plan-dialog-compact' : '')} aria-labelledby="plan-dialog-title" onClose={onClose} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
+  return <dialog ref={dialog} className="plan-dialog plan-dialog-goal" aria-labelledby="plan-dialog-title" onClose={onClose} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
     <div className="plan-dialog-shell">
       <button className="plan-close" type="button" onClick={() => dialog.current.close()} aria-label="Cerrar detalle del plan"><X size={21}/></button>
       <div className="plan-gallery"><div className="plan-gallery-frame"><Poster service={service} large/></div></div>
-      {['03', '05', '06'].includes(service.id) ? <GoalPlanDetails service={service}/> : <div className="plan-dialog-content">
+      {['01', '02', '03', '04', '05', '06'].includes(service.id) ? <GoalPlanDetails service={service}/> : <div className="plan-dialog-content">
         <span className="plan-dialog-kicker">FEEL &amp; MOVE / {service.tag}</span>
         <h2 id="plan-dialog-title">{service.title} <em>{service.accent}</em></h2>
         <p className="plan-dialog-intro">{service.intro}</p>
