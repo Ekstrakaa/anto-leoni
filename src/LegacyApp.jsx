@@ -164,79 +164,39 @@ const TOTAL = QUIZ.length + 1; // + paso final (datos)
    Para cambiar un texto no hace falta tocar el componente: se edita abajo. */
 
 const PERFIL = {
-  "Sin motivación": {
-    titulo: "Volver a empezar, en pequeño",
-    lectura: "No te falta información, te falta que arrancar no se sienta una montaña. En tu caso funciona mejor empezar por debajo de lo que crees que puedes y sostenerlo, que hacer una semana perfecta y desaparecer.",
-  },
-  "Estancado/a": {
-    titulo: "Tu cuerpo ya se acostumbró",
-    lectura: "Cuando haces siempre lo mismo, tu cuerpo deja de tener motivos para cambiar. No necesitas entrenar más horas: necesitas que lo que ya haces progrese.",
-  },
-  "Sin energía": {
-    titulo: "Antes de entrenar más, recuperar",
-    lectura: "Cuando falta energía, sumar entrenamientos casi siempre lo empeora. Primero ordenamos descanso, comidas e hidratación. El rendimiento viene detrás, no al revés.",
-  },
-  "Con ganas de un cambio": {
-    titulo: "Estás en el mejor momento para empezar",
-    lectura: "Las ganas son el recurso que más rápido se gasta. Lo importante ahora es convertirlas en algo que siga funcionando dentro de dos meses, cuando ya no estén.",
-  },
+  "Sin motivación": { titulo: "Podemos empezar de a poco", lectura: "Si hoy cuesta encontrar motivación, podemos conversar sobre qué te ayudaría a dar un primer paso que encaje con tu vida." },
+  "Estancado/a": { titulo: "Una nueva mirada a tu rutina", lectura: "Si sentís que estás en el mismo lugar, contame qué venís haciendo y qué te gustaría cambiar. Juntos podemos explorar opciones." },
+  "Sin energía": { titulo: "Escuchar cómo te sentís", lectura: "La energía puede verse afectada por distintas razones. Contame cómo te sentís para pensar un punto de partida acorde a tu situación." },
+  "Con ganas de un cambio": { titulo: "Un comienzo a tu ritmo", lectura: "Tus ganas de cambiar son un buen punto de partida. Vamos a conversar sobre qué te gustaría lograr y cómo encajarlo en tu día a día." },
 };
 
 const SEMANA = {
-  "2-3 días": {
-    titulo: "3 días bien aprovechados",
-    lineas: [
-      "2 sesiones de fuerza de cuerpo completo",
-      "1 sesión de movilidad o una caminata larga",
-      "Con 3 días constantes se avanza. Con 6 irregulares, no.",
-    ],
-  },
-  "4-5 días": {
-    titulo: "4 días con estructura",
-    lineas: [
-      "3 sesiones de fuerza repartidas por zonas",
-      "1 sesión de movilidad, pilates o yoga",
-      "Caminar a diario, aunque sea poco",
-    ],
-  },
-  "Todos los días": {
-    titulo: "6 días y uno de descanso de verdad",
-    lineas: [
-      "4 sesiones de fuerza",
-      "2 sesiones suaves: movilidad, yoga o caminata",
-      "1 día de descanso real. No es opcional: es cuando el cuerpo cambia.",
-    ],
-  },
-  "Aún no lo sé": {
-    titulo: "Empezar por 3 y ajustar",
-    lineas: [
-      "3 sesiones a la semana para arrancar",
-      "Se sube cuando esas 3 ya salen solas",
-      "Mejor quedarse corta al principio que abandonar en la semana 3",
-    ],
-  },
+  "2-3 días": { titulo: "El tiempo que tenés", lineas: ["Contame qué días y horarios te resultan posibles", "Podemos conversar sobre una rutina que encaje en tu semana"] },
+  "4-5 días": { titulo: "El tiempo que tenés", lineas: ["Contame cómo te gustaría distribuir ese tiempo", "La frecuencia y el descanso se adaptan a tu experiencia y necesidades"] },
+  "Todos los días": { titulo: "El tiempo que tenés", lineas: ["Revisemos juntas o juntos cuánto movimiento te resulta cómodo", "El entrenamiento y los descansos se definen según tu situación"] },
+  "Aún no lo sé": { titulo: "Lo descubrimos conversando", lineas: ["No necesitás tener tus horarios definidos para empezar", "Vamos a buscar un ritmo posible para vos"] },
 };
 
 const META_FOCO = {
-  "Perder grasa": "Fuerza para mantener el músculo y un déficit que puedas sostener. Sin dietas de choque.",
-  "Ganar fuerza": "Ejercicios básicos, subir la carga poco a poco y registrar lo que levantas.",
-  "Ganar energía": "Sueño, hidratación y comidas a horas regulares, antes que cualquier suplemento.",
-  "Mejorar mis hábitos": "Pocos hábitos a la vez y medidos. Tres sostenidos valen más que diez apuntados.",
-  "Sentirme mejor": "Constancia por encima de intensidad. El objetivo es que entrenar deje de costar.",
-  "Reconectar conmigo": "Movilidad, respiración y entrenar sin castigo. El cuerpo también se escucha.",
+  "Perder grasa": "Podemos conversar sobre tus objetivos y hábitos, sin prometer resultados ni plazos.",
+  "Ganar fuerza": "Busquemos una forma de entrenar acorde a tu experiencia.",
+  "Ganar energía": "Hablemos de cómo te sentís y de lo que necesitás en tu día a día.",
+  "Mejorar mis hábitos": "Podemos empezar con cambios que encajen en tu rutina.",
+  "Sentirme mejor": "Tu bienestar y tu punto de partida importan.",
+  "Reconectar conmigo": "Encontrar espacio para escucharte también es parte del camino.",
 };
 
 const MODALIDAD_TXT = {
-  "Online": "Seguimiento online y una clase privada por Zoom cada semana.",
-  "Presencial (Tenerife)": "Nos vemos en Tenerife Sur y ajusto la técnica contigo en cada sesión.",
-  "Combinado": "Presencial cuando puedas venir, y seguimiento online el resto de la semana.",
-  "Aún no lo sé": "Lo vemos juntas: según tus horarios te diré qué modalidad te va a costar menos sostener.",
+  "Online": "Podés consultar por acompañamiento online. Con Anto acordás el formato, la frecuencia y las condiciones antes de empezar.",
+  "Presencial (Tenerife)": "Podés consultar por acompañamiento presencial en Tenerife Sur. Anto te confirma disponibilidad y condiciones.",
+  "Combinado": "Podés consultar con Anto si es posible combinar acompañamiento presencial y online.",
+  "Aún no lo sé": "No pasa nada: podés conversar con Anto sobre qué modalidad encaja mejor con vos.",
 };
 
 function buildPlan(ans) {
   const perfil = PERFIL[ans.estado] || PERFIL["Con ganas de un cambio"];
   const semana = SEMANA[ans.tiempo] || SEMANA["Aún no lo sé"];
-  const metas = (ans.metas || []).filter((m) => META_FOCO[m]).slice(0, 3);
+  const metas = (ans.metas || []).filter((m) => META_FOCO[m]);
   const modalidad = MODALIDAD_TXT[ans.modalidad] || MODALIDAD_TXT["Aún no lo sé"];
   return { perfil, semana, metas, modalidad };
 }
@@ -246,6 +206,12 @@ export function Quiz() {
   const [ans, setAns] = useState({});
   const [form, setForm] = useState({ nombre: "" });
   const [done, setDone] = useState(false);
+  const bodyRef = useRef(null);
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) { firstRender.current = false; return; }
+    bodyRef.current?.focus({ preventScroll: true });
+  }, [step, done]);
 
   const isPlan = step === QUIZ.length;      // resultado: se ve antes de pedir el contacto
   const isForm = step === QUIZ.length + 1;  // datos de contacto
@@ -313,7 +279,7 @@ export function Quiz() {
         )}
       </div>
 
-      <div className="quiz__body" key={done ? "done" : step}>
+      <div ref={bodyRef} className="quiz__body" key={done ? "done" : step} aria-live="polite" tabIndex={-1}>
         {done ? (
           <div className="quiz__done">
             <span className="quiz__doneicon">
@@ -385,6 +351,7 @@ export function Quiz() {
                 return (
                   <button
                     key={op}
+                    aria-pressed={sel}
                     className={`opt ${sel ? "sel" : ""}`}
                     style={{ "--i": oi }}
                     onClick={() => pick(s.id, op, s.type === "multi")}
