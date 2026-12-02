@@ -25,7 +25,7 @@ export type Dish = {
   /** Plate photo, ideally a top-down cut-out (transparent PNG/WebP), square. */
   image: string
   alt?: string
-  /** Small line above the title. Defaults to "#n Most loved dish". */
+  /** Small line above the title. Defaults to "#n Plato destacado". */
   eyebrow?: string
   /** Two-line label under the thumbnail. Defaults to title + subtitle. */
   label?: string
@@ -450,8 +450,8 @@ export function DishOrbitCarousel({
       className="dsh-root"
       style={{ height }}
       role="region"
-      aria-roledescription="carousel"
-      aria-label="Dishes"
+      aria-roledescription="carrusel"
+      aria-label="Platos"
       tabIndex={0}
       onKeyDown={onKeyDown}
     >
@@ -467,12 +467,7 @@ export function DishOrbitCarousel({
           <path ref={arcRef} style={{ opacity: 0.34 }} />
         </svg>
 
-        <div className="dsh-top">
-          <button type="button" className="dsh-btn" aria-label="Search">{Icon.search}</button>
-          <button type="button" className="dsh-btn" aria-label="Menu">{Icon.menu}</button>
-        </div>
-
-        <div className="dsh-pager" role="tablist" aria-label="Choose a dish">
+        <div className="dsh-pager" role="tablist" aria-label="Elegí un plato">
           {dishes.map((d, i) => (
             <button key={i} type="button" role="tab" className="dsh-btn dsh-dot" aria-selected={i === index}
               aria-current={i === index ? "true" : undefined} aria-label={d.title + " " + d.subtitle} onClick={() => go(i)}>
@@ -492,7 +487,7 @@ export function DishOrbitCarousel({
         <div className="dsh-head" aria-live="polite">
           {dishes.map((d, i) => (
             <div key={i} ref={(el) => { heads.current[i] = el }} className="dsh-hd" aria-hidden={i !== index}>
-              <p className="dsh-eye">{d.eyebrow ?? "#" + (i + 1) + " Most loved dish"}</p>
+              <p className="dsh-eye">{d.eyebrow ?? "#" + (i + 1) + " Plato destacado"}</p>
               <h2 style={{ margin: 0, font: "inherit" }}>
                 <span className="dsh-t1" style={{ fontSize: fitSize(d.title.length, 56, 330, 0.56) + "px" }}>{d.title}</span>
                 <span className="dsh-t2" style={{ fontSize: fitSize(d.subtitle.length, 62, 320, 0.64) + "px" }}>{d.subtitle}</span>
@@ -501,28 +496,17 @@ export function DishOrbitCarousel({
           ))}
         </div>
 
-        <div className="dsh-acts">
-          <button type="button" className="dsh-btn" onClick={() => dish && onPlay?.(dish, index)}>{Icon.play}Play video</button>
-          <button type="button" className="dsh-btn" onClick={() => dish && onOrder?.(dish, index)}>{Icon.order}Order food</button>
-        </div>
-
         <div className="dsh-card">
-          <div className="dsh-tabs" role="tablist" aria-label="Dish details">
+          <div className="dsh-tabs" role="tablist" aria-label="Detalles del plato">
             {["overview", "ingredients"].map((t) => (
               <button key={t} type="button" role="tab" className="dsh-btn dsh-tab" aria-selected={tab === t} onClick={() => setTab(t)}>
-                {t === "overview" ? "Overview" : "Ingredients"}
+                {t === "overview" ? "Descripción" : "El enfoque"}
               </button>
             ))}
           </div>
           <div className="dsh-bodies">
             {dishes.map((d, i) => (
               <div key={i} ref={(el) => { bodies.current[i] = el }} className="dsh-body" aria-hidden={i !== index}>
-                <div className="dsh-rate">
-                  <div className="dsh-badge" style={{ background: d.accent }}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>
-                  </div>
-                  <span className="dsh-num" aria-label={"Rated " + d.rating.toFixed(1) + " out of 5"}>{d.rating.toFixed(1)}</span>
-                </div>
                 <p className="dsh-chef">{d.chef}</p>
                 <p className="dsh-kit">{d.kitchen ?? " "}</p>
                 {tab === "overview" || !d.ingredients?.length ? (
@@ -530,23 +514,14 @@ export function DishOrbitCarousel({
                 ) : (
                   <ul className="dsh-ing">{d.ingredients.map((x) => <li key={x}>{x}</li>)}</ul>
                 )}
-                <div className="dsh-react">
-                  <button type="button" className="dsh-btn dsh-like" aria-pressed={!!liked[i]} tabIndex={i === index ? 0 : -1}
-                    onClick={() => { setLiked((s) => ({ ...s, [i]: !s[i] })); setDisliked((s) => ({ ...s, [i]: false })) }}>
-                    {Icon.up}{d.likes + (liked[i] ? 1 : 0)} likes
-                  </button>
-                  <button type="button" className="dsh-btn dsh-meh" aria-pressed={!!disliked[i]} aria-label="Not for me" tabIndex={i === index ? 0 : -1}
-                    onClick={() => { setDisliked((s) => ({ ...s, [i]: !s[i] })); setLiked((s) => ({ ...s, [i]: false })) }}>
-                    {Icon.down}
-                  </button>
-                </div>
+                <a className="dsh-more" href="/alimentacion/" tabIndex={i === index ? 0 : -1}>Conocé el acompañamiento ↗</a>
               </div>
             ))}
           </div>
         </div>
 
         <div className="dsh-strip">
-          <button type="button" className="dsh-btn dsh-arrow" aria-label="Previous dish" onClick={() => step(-1)}>
+          <button type="button" className="dsh-btn dsh-arrow" aria-label="Plato anterior" onClick={() => step(-1)}>
             <svg viewBox="0 0 12 16" aria-hidden="true"><path d="M11 0v16L0 8z" /></svg>
           </button>
           <div className="dsh-win">
@@ -561,13 +536,13 @@ export function DishOrbitCarousel({
               ))}
             </div>
           </div>
-          <button type="button" className="dsh-btn dsh-arrow" aria-label="Next dish" onClick={() => step(1)}>
+          <button type="button" className="dsh-btn dsh-arrow" aria-label="Plato siguiente" onClick={() => step(1)}>
             <svg viewBox="0 0 12 16" aria-hidden="true"><path d="M1 0v16l11-8z" /></svg>
           </button>
         </div>
 
       </div>
-      <p className="dsh-sr" aria-live="polite">{dish ? "Dish " + (index + 1) + " of " + n + ": " + dish.title + " " + dish.subtitle : ""}</p>
+      <p className="dsh-sr" aria-live="polite">{dish ? "Plato " + (index + 1) + " de " + n + ": " + dish.title + " " + dish.subtitle : ""}</p>
     </div>
     </div>
   )
