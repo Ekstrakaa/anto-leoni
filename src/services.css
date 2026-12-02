@@ -53,3 +53,7 @@
 .plan-poster-nutrition .plan-poster-copy strong{font-family:Georgia,serif;font-weight:700;letter-spacing:-.04em;line-height:1.04;font-size:clamp(35px,4vw,51px)}
 .plan-poster-nutrition .plan-poster-copy strong em{color:#ffd3ad;font-style:italic}
 .plan-poster-nutrition .plan-poster-copy>span,.plan-poster-nutrition .plan-poster-top i{color:#ffcca9}
+/* Temas claros y fáciles de recorrer en cada ficha. */
+.plan-dialog-content ul{gap:0;border-top:1px solid #ffffff20}
+.plan-dialog-content li{padding:12px 0;border-bottom:1px solid #ffffff20;align-items:center;font-size:13px}
+.plan-dialog-content li svg{margin-top:0}

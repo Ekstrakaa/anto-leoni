@@ -4,7 +4,7 @@ import './services.css'
 
 const services = [
   {
-    id: '01', tag: 'DESDE DONDE ESTÉS', title: 'COACHING', accent: 'ONLINE', image: '/media/anto-barra.jpg', position: '54% 40%',
+    id: '01', posterLine: 'TU GUÍA, DONDE ESTÉS', tag: 'DESDE DONDE ESTÉS', title: 'COACHING', accent: 'ONLINE', image: '/media/anto-barra.jpg', position: '54% 40%',
     description: 'Un acompañamiento personal que se adapta a tu vida, estés donde estés.',
     intro: 'No importa dónde estés: encontremos una forma de entrenar y cuidarte que tenga sentido para vos.',
     audience: 'Para vos si querés una guía cercana a distancia y un camino pensado para tu rutina.',
@@ -13,7 +13,7 @@ const services = [
     message: 'Hola Anto, quiero consultar por el coaching online. Estoy en… y mis objetivos son…',
   },
   {
-    id: '02', tag: 'ENTRENÁ EN TU ESPACIO', title: 'COACHING', accent: 'EN CASA', image: '/media/anto-plan-casa.jpg', position: '50% 40%',
+    id: '02', posterLine: 'MOVIMIENTO EN TU ESPACIO', tag: 'ENTRENÁ EN TU ESPACIO', title: 'COACHING', accent: 'EN CASA', image: '/media/anto-plan-casa.jpg', position: '50% 40%',
     description: 'Hacé espacio para vos con movimiento adaptado a tu casa y a tu ritmo.',
     intro: 'Tu casa también puede ser el lugar para empezar. Conversemos sobre tu espacio y lo que necesitás.',
     audience: 'Para vos si preferís entrenar en casa y querés consultar la opción presencial.',
@@ -22,7 +22,7 @@ const services = [
     message: 'Hola Anto, quiero consultar por el coaching en casa. Vivo en… y me gustaría saber cómo funciona.',
   },
   {
-    id: '03', tag: 'UN OBJETIVO A TU RITMO', title: 'TUS PRIMEROS', accent: '5 KILOS', image: '/media/servicio-objetivo.jpg', position: '50% 34%',
+    id: '03', posterLine: 'UN PASO A LA VEZ', tag: 'UN OBJETIVO A TU RITMO', title: 'TUS PRIMEROS', accent: '5 KILOS', image: '/media/servicio-objetivo.jpg', position: '50% 34%',
     description: 'Un primer objetivo, con una mirada personal y hábitos que puedas sostener.',
     intro: 'Si querés bajar de peso, conversemos sobre un camino que tenga sentido para vos y tu vida.',
     audience: 'Para vos si querés comenzar con un objetivo claro y sentirte acompañada o acompañado.',
@@ -31,7 +31,7 @@ const services = [
     message: 'Hola Anto, quiero consultar por un acompañamiento para bajar de peso y saber cómo empezar.',
   },
   {
-    id: '04', tag: 'COMER BIEN EN TU DÍA A DÍA', title: 'ALIMENTACIÓN', accent: 'A TU MEDIDA', image: '/media/anto-alimentacion-editorial.png', detailImage: '/media/portada-alimentacion-bodegon.png', position: '52% 45%',
+    id: '04', posterLine: 'COMER BIEN, A TU MANERA', tag: 'COMER BIEN EN TU DÍA A DÍA', title: 'ALIMENTACIÓN', accent: 'A TU MEDIDA', image: '/media/anto-alimentacion-editorial.png', detailImage: '/media/portada-alimentacion-bodegon.png', position: '52% 45%',
     description: 'Organizá tus comidas con opciones que te gusten y se adapten a tu vida.',
     intro: 'Comer bien también puede ser disfrutar. Hablemos de tus gustos, tus horarios y tu día a día.',
     audience: 'Para vos si querés ordenar tu alimentación con ideas que encajen en tu rutina.',
@@ -40,7 +40,7 @@ const services = [
     message: 'Hola Anto, quiero consultar por los planes y la orientación de alimentación.',
   },
   {
-    id: '05', tag: 'TU CAMINO MÁS COMPLETO', title: 'ACOMPAÑAMIENTO', accent: 'COMPLETO', image: '/media/anto-portada-elegida-sentada.png', position: '65% 45%',
+    id: '05', posterLine: 'TODO TU CAMINO, JUNTO', tag: 'TU CAMINO MÁS COMPLETO', title: 'ACOMPAÑAMIENTO', accent: 'COMPLETO', image: '/media/anto-portada-elegida-sentada.png', position: '65% 45%',
     description: 'Entrenamiento, alimentación y acompañamiento para trabajar tus objetivos de forma integral.',
     intro: 'Si querés trabajar todo en conjunto, conversemos sobre una propuesta que reúna las distintas áreas que necesitás.',
     audience: 'Para vos si buscás integrar movimiento, alimentación y acompañamiento en un mismo camino.',
@@ -56,7 +56,7 @@ function Poster({service, large = false}) {
   return <div className={'plan-poster' + (large ? ' plan-poster-large' : '') + (service.featured ? ' plan-poster-featured' : '') + (service.id === '04' && large ? ' plan-poster-nutrition' : '')}>
     <img src={large && service.detailImage ? service.detailImage : service.image} alt="" style={{objectPosition: large && service.detailImage ? "center center" : service.position}}/>
     <div className="plan-poster-top"><span>ANTO LEONI <i>✳</i> FEEL &amp; MOVE</span><span>{service.id} / 05</span></div>
-    <div className="plan-poster-copy"><span>{service.tag}</span><strong>{service.title}<br/><em>{service.accent}</em></strong><small>UN PLAN PENSADO PARA VOS <ArrowUpRight size={15}/></small></div>
+    <div className="plan-poster-copy"><span>{service.tag}</span><strong>{service.title}<br/><em>{service.accent}</em></strong><small>{service.posterLine} <ArrowUpRight size={15}/></small></div>
   </div>
 }
 
