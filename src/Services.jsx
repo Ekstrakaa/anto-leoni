@@ -70,11 +70,22 @@ const goalTopics = [
 ]
 
 function GoalPlanDetails({service}) {
-  return <div className="goal-plan">
+  const detailsRef = useRef(null)
+  useEffect(() => {
+    const root = detailsRef.current?.closest('dialog')
+    const topics = detailsRef.current?.querySelectorAll('.goal-plan-topic')
+    if (!root || !topics?.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('goal-topic-visible'); observer.unobserve(entry.target) }
+    }), { root, threshold: 0.1 })
+    topics.forEach(topic => { topic.classList.add('goal-topic-pending'); observer.observe(topic) })
+    return () => observer.disconnect()
+  }, [])
+  return <div className="goal-plan" ref={detailsRef}>
     <div className="goal-plan-brand">ANTO LEONI <span>✳</span> FEEL &amp; MOVE <span>03 / 05</span></div>
     <div className="goal-plan-header"><span>UN OBJETIVO A TU RITMO</span><h2 id="plan-dialog-title">TUS PRIMEROS <strong>5 KILOS</strong></h2><p>Un camino para cuidarte, con hábitos que puedan acompañarte en tu vida real.</p></div>
     <div className="goal-plan-main"><div className="goal-plan-number" aria-hidden="true"><strong>5</strong><span>KILOS</span></div><div className="goal-plan-overview"><span>UNA PROPUESTA PERSONAL</span><p>Cada punto de partida es diferente. Vamos a conversar sobre el tuyo.</p></div></div>
-    <div className="goal-plan-topics"><h3>¿QUÉ VAMOS A CONVERSAR?</h3><div className="goal-plan-grid">{goalTopics.map(({Icon,title,text})=><div className="goal-plan-topic" key={title}><span className="goal-plan-icon"><Icon size={18} aria-hidden="true"/></span><div><h4>{title}</h4><p>{text}</p></div></div>)}</div></div>
+    <div className="goal-plan-topics"><h3>¿QUÉ VAMOS A CONVERSAR?</h3><div className="goal-plan-grid">{goalTopics.map(({Icon,title,text}, index)=><div className="goal-plan-topic" key={title} style={{'--goal-delay':`${(index % 2)*90}ms`}}><span className="goal-plan-icon"><Icon size={18} aria-hidden="true"/></span><div><h4>{title}</h4><p>{text}</p></div></div>)}</div></div>
     <p className="goal-plan-clarity">El contenido, la duración y el seguimiento se conversan con Anto antes de contratar.</p>
     <div className="goal-plan-bottom"><div><span>PRECIO DEL PLAN</span><strong>35 €</strong></div><a href={whatsapp(service.message)} target="_blank" rel="noreferrer">CONSULTAR CON ANTO <ArrowUpRight size={17} aria-hidden="true"/></a></div>
     <p className="goal-plan-note">Se abre WhatsApp con un mensaje preparado. Vos decidís si enviarlo.</p>

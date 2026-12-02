@@ -68,3 +68,16 @@
 .goal-plan-clarity{margin:14px 0;color:#68576d;font-size:11px;line-height:1.5}.goal-plan-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #cabbd0;padding-top:15px}.goal-plan-bottom>div span{display:block;font:700 9px/1.4 'JetBrains Mono',monospace;color:#6b4987}.goal-plan-bottom>div strong{font:600 31px/1.2 Oswald,sans-serif;color:#34213d}.goal-plan-bottom a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 15px;border-radius:3px;background:#8b58c7;color:white;text-decoration:none;font:600 13px/1.2 Oswald,sans-serif;letter-spacing:.04em}.goal-plan-bottom a:focus-visible{outline:2px solid #593174;outline-offset:3px}.goal-plan-note{color:#75667b;font-size:10px;line-height:1.5;margin:10px 0 0}
 @media(max-width:700px){.goal-plan{padding:26px 20px 30px}.goal-plan-header{margin-top:24px}.goal-plan-main{grid-template-columns:110px 1fr}.goal-plan-number strong{font-size:120px}.goal-plan-grid{gap:0 10px}.goal-plan-bottom a{min-height:44px}}
 @media(max-width:360px){.goal-plan-grid{grid-template-columns:1fr}.goal-plan-main{grid-template-columns:85px 1fr}.goal-plan-number strong{font-size:96px}.goal-plan-number span{font-size:16px}.goal-plan-bottom{align-items:flex-start;flex-direction:column}.goal-plan-bottom a{width:100%}}
+
+/* Entrada editorial de la ficha y revelación gradual al recorrerla. */
+.plan-dialog[open] .goal-plan-brand{animation:goal-rise 650ms var(--ease) both}
+.plan-dialog[open] .goal-plan-header>span{animation:goal-rise 700ms var(--ease) 100ms both}
+.plan-dialog[open] .goal-plan-header h2{animation:goal-rise 800ms var(--ease) 180ms both}
+.plan-dialog[open] .goal-plan-header>p{animation:goal-rise 750ms var(--ease) 320ms both}
+.plan-dialog[open] .goal-plan-number{transform-origin:center bottom;animation:goal-number-enter 1s var(--ease) 360ms both}
+.plan-dialog[open] .goal-plan-overview{animation:goal-rise 800ms var(--ease) 520ms both}
+.goal-topic-pending{opacity:0;transform:translateY(14px)}
+.goal-topic-pending.goal-topic-visible{animation:goal-rise 700ms var(--ease) var(--goal-delay,0ms) both}
+@keyframes goal-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes goal-number-enter{0%{opacity:0;transform:translateY(24px) scale(.9)}65%{opacity:1}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.plan-dialog[open] .goal-plan-brand,.plan-dialog[open] .goal-plan-header>span,.plan-dialog[open] .goal-plan-header h2,.plan-dialog[open] .goal-plan-header>p,.plan-dialog[open] .goal-plan-number,.plan-dialog[open] .goal-plan-overview,.goal-topic-pending.goal-topic-visible{animation:none!important;opacity:1;transform:none}.goal-topic-pending{opacity:1;transform:none}}
