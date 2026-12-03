@@ -230,3 +230,13 @@
 .f-coach-editorial,.f-coach-editorial .f-coach-gallery{background:#101010}
 .f-coach-editorial .f-coach-gallery::after{background:linear-gradient(90deg,#101010 0%,#101010e8 28%,#10101055 48%,transparent 65%)}
 @media(max-width:650px){.f-coach-editorial .f-coach-gallery::after{background:linear-gradient(180deg,transparent 45%,#101010b3 78%,#101010 100%) top / 100% clamp(460px,125vw,600px) no-repeat}}
+
+/* Retrato editorial a sangre: la fotografía conserva sus colores y sus bordes. */
+.f-coach-editorial{background:#121213;min-height:clamp(720px,62vw,860px);padding-right:52%}
+.f-coach-editorial::after{display:none}
+.f-coach-editorial .f-coach-gallery{inset:0 0 0 auto;width:50%;height:100%;background:#c9c1b9}
+.f-coach-editorial .f-coach-gallery::after{display:none}
+.f-coach-editorial .f-coach-gallery img{inset:0;width:100%;height:100%!important;object-fit:contain;object-position:center!important;-webkit-mask-image:none;mask-image:none}
+.f-coach-editorial .f-coach-copy{width:100%;max-width:480px}
+@media(max-width:900px){.f-coach-editorial{min-height:720px;padding-right:53%}.f-coach-editorial .f-coach-gallery{width:50%}}
+@media(max-width:650px){.f-coach-editorial{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0 0 64px;gap:0}.f-coach-editorial .f-coach-gallery{position:relative;inset:auto;width:100%;height:min(125vw,580px);flex:none}.f-coach-editorial .f-coach-gallery img{width:100%;height:100%!important}.f-coach-editorial .f-coach-copy{width:auto;max-width:none;padding:42px 24px 0}}
