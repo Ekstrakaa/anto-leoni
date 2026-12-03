@@ -219,3 +219,9 @@
 .f-coach-editorial .f-text-link:focus-visible{outline:2px solid #d7baff;outline-offset:3px}
 @media(max-width:650px){.f-coach-editorial .f-coach-copy{max-width:none}.f-coach-editorial .f-coach-facts{gap:10px}.f-coach-editorial .f-coach-facts strong{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.f-coach-editorial .f-coach-gallery img.is-active,.f-coach-editorial .f-text-link{transition:none}}
+
+/* El fondo se extiende de lado a lado sin ampliar el encuadre del retrato. */
+.f-coach-editorial{width:100%;max-width:none;margin:80px 0 0;padding-left:max(40px,calc((100% - 1120px)/2));padding-right:max(40px,calc((100% - 1120px)/2));border:0;border-radius:0;box-shadow:none}
+.f-coach-editorial .f-coach-gallery img{width:min(57vw,730px)}
+@media(max-width:900px){.f-coach-editorial{width:100%;padding-left:32px;padding-right:32px}.f-coach-editorial .f-coach-gallery img{width:60%}}
+@media(max-width:650px){.f-coach-editorial{width:100%;margin:55px 0 0;padding-left:24px;padding-right:24px}.f-coach-editorial .f-coach-gallery img{width:100%}}
