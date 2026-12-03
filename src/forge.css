@@ -225,3 +225,8 @@
 .f-coach-editorial .f-coach-gallery img{width:min(57vw,730px)}
 @media(max-width:900px){.f-coach-editorial{width:100%;padding-left:32px;padding-right:32px}.f-coach-editorial .f-coach-gallery img{width:60%}}
 @media(max-width:650px){.f-coach-editorial{width:100%;margin:55px 0 0;padding-left:24px;padding-right:24px}.f-coach-editorial .f-coach-gallery img{width:100%}}
+
+/* Fondo neutro para integrar los retratos sin teñirlos de violeta. */
+.f-coach-editorial,.f-coach-editorial .f-coach-gallery{background:#101010}
+.f-coach-editorial .f-coach-gallery::after{background:linear-gradient(90deg,#101010 0%,#101010e8 28%,#10101055 48%,transparent 65%)}
+@media(max-width:650px){.f-coach-editorial .f-coach-gallery::after{background:linear-gradient(180deg,transparent 45%,#101010b3 78%,#101010 100%) top / 100% clamp(460px,125vw,600px) no-repeat}}
