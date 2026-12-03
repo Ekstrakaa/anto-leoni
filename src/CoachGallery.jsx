@@ -9,6 +9,6 @@ export default function CoachGallery(){
  const ref=useRef(null)
  const [active,setActive]=useState(0),[visible,setVisible]=useState(false),[reduced,setReduced]=useState(false)
  useEffect(()=>{const media=matchMedia('(prefers-reduced-motion: reduce)');const sync=()=>setReduced(media.matches);sync();media.addEventListener('change',sync);const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting),{threshold:.1});observer.observe(ref.current);return()=>{media.removeEventListener('change',sync);observer.disconnect()}},[])
- useEffect(()=>{if(reduced||!visible)return;const timer=setInterval(()=>{if(!document.hidden)setActive(i=>(i+1)%photos.length)},2000);return()=>clearInterval(timer)},[reduced,visible])
+ useEffect(()=>{if(reduced||!visible)return;const timer=setInterval(()=>{if(!document.hidden)setActive(i=>(i+1)%photos.length)},5000);return()=>clearInterval(timer)},[reduced,visible])
  return <div ref={ref} className="f-coach-photo f-coach-gallery" role="region" aria-label="Fotos de Anto Leoni">{photos.map((photo,i)=><img key={photo.src} src={photo.src} alt={photo.alt} aria-hidden={i!==active} className={i===active?'is-active':''} style={{objectPosition:photo.position}} loading="lazy"/>)}</div>
 }

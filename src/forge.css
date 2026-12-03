@@ -192,3 +192,12 @@
 .f-plans-to-faq .f-services,.f-plans-to-faq .f-reviews.f-reviews-showcase,.f-plans-to-faq .f-closing{background:transparent}
 .f-plans-to-faq .f-closing::before{background:none}
 .f-plans-to-faq .f-closing-glow{mask-image:linear-gradient(to bottom,transparent 0%,#000 46%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 46%)}
+
+/* Retratos completos: no recortar la cabeza al cambiar entre formatos. */
+.f-coach-editorial{width:min(1440px,calc(100% - 64px));min-height:clamp(760px,68vw,940px);margin:80px auto 0;padding:80px clamp(36px,6vw,90px);border-radius:12px;background:radial-gradient(ellipse at 75% 40%,#3b2b3c,#1a1020 70%)}
+.f-coach-editorial .f-coach-gallery{background:transparent}
+.f-coach-editorial .f-coach-gallery img{width:55%;height:100%!important;object-fit:contain;object-position:center center!important;-webkit-mask-image:none;mask-image:none}
+.f-coach-editorial .f-coach-gallery::after{background:linear-gradient(90deg,#1a1020 0%,#1a1020ee 32%,#1a102080 46%,transparent 57%);}
+.f-coach-editorial .f-coach-copy{width:min(500px,44%)}
+@media(max-width:900px){.f-coach-editorial{width:calc(100% - 40px);min-height:730px;padding:60px 32px}.f-coach-editorial .f-coach-gallery img{width:52%}.f-coach-editorial .f-coach-copy{width:48%}}
+@media(max-width:650px){.f-coach-editorial{width:calc(100% - 32px);min-height:0;margin:55px auto 0;padding:0 24px 70px;display:flex;flex-direction:column;align-items:stretch}.f-coach-editorial .f-coach-gallery{position:relative;inset:auto;width:calc(100% + 48px);height:clamp(420px,125vw,570px);margin:0 -24px;flex:none}.f-coach-editorial .f-coach-gallery img{inset:0;width:100%;height:100%!important;object-fit:contain;object-position:center center!important;-webkit-mask-image:none;mask-image:none}.f-coach-editorial .f-coach-gallery::after{background:linear-gradient(0deg,#1a1020 0%,transparent 18%)}.f-coach-editorial .f-coach-copy{width:100%;padding-top:22px}}
