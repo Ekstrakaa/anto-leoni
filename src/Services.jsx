@@ -31,7 +31,7 @@ const services = [
     message: 'Hola Anto, quiero consultar por un acompañamiento para bajar de peso y saber cómo empezar.',
   },
   {
-    id: '04', posterLine: 'COMER BIEN, A TU MANERA', tag: 'COMER BIEN EN TU DÍA A DÍA', title: 'ALIMENTACIÓN', accent: 'A TU MEDIDA', image: '/media/anto-alimentacion-editorial.png', detailImage: '/media/portada-alimentacion-bodegon.png', position: '52% 45%',
+    id: '04', posterLine: 'COMER BIEN, A TU MANERA', tag: 'COMER BIEN EN TU DÍA A DÍA', title: 'ALIMENTACIÓN', accent: 'A TU MEDIDA', image: '/media/anto-alimentacion-editorial.png', detailImage: '/media/alimentacion-mesa-madera.png', position: '52% 45%',
     description: 'Organizá tus comidas con opciones que te gusten y se adapten a tu vida.',
     intro: 'Comer bien también puede ser disfrutar. Hablemos de tus gustos, tus horarios y tu día a día.',
     audience: 'Para vos si querés ordenar tu alimentación con ideas que encajen en tu rutina.',
