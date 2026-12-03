@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 const photos=[
- {src:'/media/anto-sonrisa.jpg',alt:'Anto Leoni sonriendo en el estudio',position:'center 29%'},
- {src:'/media/anto-fuerza.jpg',alt:'Anto Leoni entrenando con una mancuerna',position:'center 35%'},
+ {src:'/media/anto-sonrisa-estudio.png',alt:'Anto Leoni sonriendo en el estudio',position:'center 29%'},
+ {src:'/media/anto-fuerza-estudio.png',alt:'Anto Leoni entrenando con una mancuerna',position:'center 35%'},
  {src:'/media/anto-barra.jpg',alt:'Anto Leoni con una barra en el gimnasio al aire libre',position:'55% center'},
  {src:'/media/anto-calma.jpg',alt:'Anto Leoni en un momento de calma al aire libre',position:'center center'},
 ]
